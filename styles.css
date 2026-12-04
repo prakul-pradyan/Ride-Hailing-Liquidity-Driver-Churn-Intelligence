@@ -278,6 +278,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    min-width: 0;
 }
 
 .glass-card.full-width { grid-column: 1 / -1; }

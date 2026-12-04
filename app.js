@@ -4,6 +4,7 @@
 
 let dashboardData = null;
 let charts = {};
+let currentVehicle = "All";
 
 document.addEventListener("DOMContentLoaded", async () => {
     try {
@@ -33,6 +34,10 @@ function initTabs() {
             const targetPage = btn.getAttribute("data-page");
             document.querySelectorAll(".page-section").forEach(p => p.classList.remove("active"));
             document.getElementById(targetPage).classList.add("active");
+
+            // Charts drawn while their page is hidden come out blank, so redraw when the page opens
+            if (targetPage === "page2") renderPage2(currentVehicle);
+            if (targetPage === "page3") renderPage3();
         });
     });
 }
@@ -44,6 +49,7 @@ function initSlicers() {
             slicerBtns.forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
             const vType = btn.getAttribute("data-vehicle");
+            currentVehicle = vType;
             renderPage2(vType);
         });
     });

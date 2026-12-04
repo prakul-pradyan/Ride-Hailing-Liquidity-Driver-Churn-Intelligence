@@ -125,6 +125,12 @@ The dashboard was designed for **operations leadership** to:
 - Identify supply-starved hexes and cancellation drivers.
 - Move from the overall summary to hex- and driver-level detail.
 
+**Live dashboard:** https://prakul-pradyan.github.io/Ride-Hailing-Liquidity-Driver-Churn-Intelligence/
+
+![Executive liquidity and fulfilment page](assets/dashboard-page1.png)
+
+![Unit economics and driver retention page](assets/dashboard-page3.png)
+
 ## Repository Structure
 
 ```text
