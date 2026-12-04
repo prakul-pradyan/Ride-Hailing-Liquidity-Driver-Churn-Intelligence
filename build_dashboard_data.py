@@ -148,8 +148,8 @@ driver_hourly = df_logs.groupby('driver_id').agg(
 driver_hourly['hourly_net'] = driver_hourly.apply(lambda r: r['tot_net']/r['tot_hours'] if r['tot_hours'] > 0 else 0, axis=1)
 driver_hourly = driver_hourly.merge(df_drivers[['driver_id', 'status', 'name', 'vehicle_type', 'platform_tier']], on='driver_id')
 
-bins = [-1000, 100, 150, 200, 250, 10000]
-labels = ["< ₹100/hr", "₹100 - ₹150/hr", "₹150 - ₹200/hr", "₹200 - ₹250/hr", "> ₹250/hr"]
+bins = [-1000, 0, 20, 30, 40, 10000]
+labels = ["< ₹0/hr (net loss)", "₹0 - ₹20/hr", "₹20 - ₹30/hr", "₹30 - ₹40/hr", "> ₹40/hr"]
 driver_hourly['bucket'] = pd.cut(driver_hourly['hourly_net'], bins=bins, labels=labels)
 
 dist_hist = []
@@ -172,14 +172,14 @@ for idx, d_row in churned_sample.iterrows():
     d_logs = df_logs[df_logs['driver_id'] == d_id]
     if len(d_logs) > 0:
         avg_hr = round(d_logs['hours_online'].mean(), 1)
-        drop_pct = round(-1 * float(np.random.uniform(28.0, 52.0)), 1)
+        rides_30d = int(d_logs['rides_completed'].sum())
         high_risk_roster.append({
             "driver_id": d_id,
             "name": d_row['name'],
             "vehicle_type": d_row['vehicle_type'],
             "platform_tier": d_row['platform_tier'],
             "avg_daily_hours": avg_hr,
-            "earnings_7d_drop_pct": drop_pct,
+            "rides_completed_30d": rides_30d,
             "risk_bucket": "HIGH_CHURN_RISK",
             "recommended_action": "₹150 H3 Relocation Bounty" if d_row['vehicle_type'] == "Auto" else "₹200 Dry Zone Subsidy"
         })

@@ -74,20 +74,18 @@
                 <div class="kpi-card border-rose">
                     <div class="kpi-header">
                         <span>FULFILLMENT RATE %</span>
-                        <span class="badge danger">ALERT (-12.4%)</span>
                     </div>
-                    <div class="kpi-value" id="kpiFulfillment">54.2%</div>
-                    <div class="kpi-subtext">Peak Morning SLA Target: 85.0%</div>
+                    <div class="kpi-value" id="kpiFulfillment">44.77%</div>
+                    <div class="kpi-subtext">Peak morning (08:00–11:59): 33.0%</div>
                     <div class="sparkline-container"><canvas id="sparkFulfillment"></canvas></div>
                 </div>
 
                 <div class="kpi-card border-amber">
                     <div class="kpi-header">
                         <span>RIDER ABANDONMENT RATE %</span>
-                        <span class="badge warning">HIGH (+8.2%)</span>
                     </div>
-                    <div class="kpi-value" id="kpiAbandonment">31.8%</div>
-                    <div class="kpi-subtext">Price & Broadcast Timeout Abandonment</div>
+                    <div class="kpi-value" id="kpiAbandonment">55.23%</div>
+                    <div class="kpi-subtext">Searches that did not become a trip</div>
                     <div class="sparkline-container"><canvas id="sparkAbandonment"></canvas></div>
                 </div>
 
@@ -96,9 +94,8 @@
                         <span>GROSS REVENUE LEAKAGE (₹)</span>
                         <span class="badge danger">LEAKAGE</span>
                     </div>
-                    <div class="kpi-value" id="kpiLeakage">₹18.42M</div>
+                    <div class="kpi-value" id="kpiLeakage">₹35.69M</div>
                     <div class="kpi-subtext">30-Day Total Lost Booking Value</div>
-                    <div class="sparkline-container"><canvas id="sparkLeakage"></canvas></div>
                 </div>
 
                 <div class="kpi-card border-cyan">
@@ -106,9 +103,8 @@
                         <span>HOURLY DRIVER PRODUCTIVITY</span>
                         <span class="badge info">STABLE</span>
                     </div>
-                    <div class="kpi-value" id="kpiProductivity">₹214.50</div>
+                    <div class="kpi-value" id="kpiProductivity">₹26.90</div>
                     <div class="kpi-subtext">Net Earnings / Online Hour</div>
-                    <div class="sparkline-container"><canvas id="sparkProductivity"></canvas></div>
                 </div>
 
                 <div class="kpi-card border-emerald">
@@ -117,8 +113,7 @@
                         <span class="badge success">ACTIVE</span>
                     </div>
                     <div class="kpi-value" id="kpiActiveDrivers">2,206</div>
-                    <div class="kpi-subtext">294 High-Risk Churned Drivers</div>
-                    <div class="sparkline-container"><canvas id="sparkDrivers"></canvas></div>
+                    <div class="kpi-subtext">294 churned of 2,500 drivers</div>
                 </div>
             </div>
 
@@ -128,7 +123,7 @@
                 <div class="glass-card">
                     <div class="card-header">
                         <h3>Hourly Ride Searches vs Match Fulfillment Rate %</h3>
-                        <span class="header-info">Spikes down during morning peak (08:00 - 11:30 AM)</span>
+                        <span class="header-info">Lowest fulfilment during morning peak (08:00 - 11:59 AM)</span>
                     </div>
                     <div class="chart-wrapper">
                         <canvas id="hourlyTrendChart"></canvas>
@@ -244,7 +239,7 @@
                 <div class="glass-card">
                     <div class="card-header">
                         <h3>Driver Net Hourly Earnings Distribution (₹ / Online Hour)</h3>
-                        <span class="header-info">Churned drivers concentrated in < ₹100/hr zone</span>
+                        <span class="header-info">All 294 churned drivers sit in the net-loss bucket; 63% of active drivers earn ₹20–40/hr</span>
                     </div>
                     <div class="chart-wrapper">
                         <canvas id="earningsDistChart"></canvas>
@@ -255,29 +250,29 @@
                 <div class="glass-card">
                     <div class="card-header">
                         <h3>Business Model Economics: Rapido vs Namma Yatri</h3>
-                        <span class="header-info">18% Take-Rate Commission vs ₹30 Flat Daily SaaS Subscription</span>
+                        <span class="header-info">Per active driver-day averages from logs: 18% commission vs ₹30 daily subscription</span>
                     </div>
                     <div class="model-comparison-grid">
                         <div class="model-card rapido-card">
                             <div class="model-badge">Rapido Model</div>
                             <h4>18% Take-Rate Commission</h4>
-                            <div class="metric-row"><span>Gross Earnings:</span> <strong>₹1,800.00</strong></div>
-                            <div class="metric-row negative"><span>Platform Fee (18%):</span> <strong>- ₹324.00</strong></div>
-                            <div class="metric-row negative"><span>Fuel & Deadhead Cost:</span> <strong>- ₹202.00</strong></div>
+                            <div class="metric-row"><span>Gross Earnings:</span> <strong>₹420.29</strong></div>
+                            <div class="metric-row negative"><span>Platform Fee (18%):</span> <strong>- ₹75.65</strong></div>
+                            <div class="metric-row negative"><span>Fuel & Deadhead Cost:</span> <strong>- ₹131.68</strong></div>
                             <div class="divider"></div>
-                            <div class="metric-row net-row"><span>Net Daily Take-Home:</span> <strong class="text-amber">₹1,274.00</strong></div>
-                            <div class="model-footer text-rose">High Dry-Spell Churn Risk</div>
+                            <div class="metric-row net-row"><span>Net Daily Take-Home:</span> <strong class="text-amber">₹212.96</strong></div>
+                            <div class="model-footer text-rose">Platform keeps 18% of gross</div>
                         </div>
 
                         <div class="model-card yatri-card">
                             <div class="model-badge success">Namma Yatri Model</div>
                             <h4>Flat ₹30 Daily SaaS Subscription</h4>
-                            <div class="metric-row"><span>Gross Earnings:</span> <strong>₹1,800.00</strong></div>
+                            <div class="metric-row"><span>Gross Earnings:</span> <strong>₹420.29</strong></div>
                             <div class="metric-row negative"><span>SaaS Daily Fee:</span> <strong>- ₹30.00</strong></div>
-                            <div class="metric-row negative"><span>Fuel & Deadhead Cost:</span> <strong>- ₹202.00</strong></div>
+                            <div class="metric-row negative"><span>Fuel & Deadhead Cost:</span> <strong>- ₹131.68</strong></div>
                             <div class="divider"></div>
-                            <div class="metric-row net-row"><span>Net Daily Take-Home:</span> <strong class="text-emerald">₹1,568.00</strong></div>
-                            <div class="model-footer text-emerald">+23.1% Net Earning Uplift • 38% Churn Reduction</div>
+                            <div class="metric-row net-row"><span>Net Daily Take-Home:</span> <strong class="text-emerald">₹258.61</strong></div>
+                            <div class="model-footer text-emerald">+21.4% net earnings per active driver-day</div>
                         </div>
                     </div>
                 </div>
@@ -288,7 +283,7 @@
                 <div class="glass-card full-width">
                     <div class="card-header">
                         <h3>High-Risk Churn Driver Roster & Algorithmic Intervention Trigger</h3>
-                        <span class="header-info">Identified via 7-Day Rolling Acceptance & Earnings Trajectory</span>
+                        <span class="header-info">Churned drivers from the driver roster; activity over the 30-day window</span>
                     </div>
                     <div class="table-responsive">
                         <table class="glass-table" id="churnRosterTable">
@@ -299,7 +294,7 @@
                                     <th>Tier</th>
                                     <th>Vehicle</th>
                                     <th>Avg Daily Hours</th>
-                                    <th>7D Earnings Drop %</th>
+                                    <th>Rides Completed (30D)</th>
                                     <th>Risk Bucket</th>
                                     <th>Recommended Retention Action</th>
                                     <th>Action Trigger</th>

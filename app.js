@@ -64,11 +64,9 @@ function renderPage1() {
     document.getElementById("kpiActiveDrivers").innerText = kpis.active_drivers.toLocaleString();
     
     // Render Sparklines
-    renderSparkline("sparkFulfillment", [68, 65, 62, 58, 54.2, 54.2], "#EF4444");
-    renderSparkline("sparkAbandonment", [22, 24, 28, 30, 31.8, 31.8], "#F59E0B");
-    renderSparkline("sparkLeakage", [12.1, 14.2, 16.5, 17.8, 18.42, 18.42], "#EF4444");
-    renderSparkline("sparkProductivity", [195, 202, 210, 212, 214.5, 214.5], "#06B6D4");
-    renderSparkline("sparkDrivers", [2350, 2310, 2280, 2240, 2206, 2206], "#10B981");
+    const hourlyFulfillment = dashboardData.hourly_trend.map(h => h.fulfillment_rate);
+    renderSparkline("sparkFulfillment", hourlyFulfillment, "#EF4444");
+    renderSparkline("sparkAbandonment", hourlyFulfillment.map(r => +(100 - r).toFixed(2)), "#F59E0B");
 
     // Hourly Trend Chart (Searches vs Fulfillment Rate %)
     const ctxHourly = document.getElementById("hourlyTrendChart").getContext("2d");
@@ -328,7 +326,7 @@ function renderPage3() {
             <td><span class="badge info">${d.platform_tier}</span></td>
             <td>${d.vehicle_type}</td>
             <td>${d.avg_daily_hours} hrs</td>
-            <td><strong class="text-rose">${d.earnings_7d_drop_pct}%</strong></td>
+            <td><strong class="text-rose">${d.rides_completed_30d}</strong></td>
             <td><span class="badge danger">${d.risk_bucket}</span></td>
             <td>${d.recommended_action}</td>
             <td><button class="btn-trigger" onclick="triggerAction('${d.driver_id}', '${d.name}')">Send Bounty</button></td>

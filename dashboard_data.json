@@ -884,34 +884,34 @@
   ],
   "earnings_distribution": [
     {
-      "bucket": "< \u20b9100/hr",
-      "active_drivers": 2206,
+      "bucket": "< \u20b90/hr (net loss)",
+      "active_drivers": 1,
       "churned_drivers": 294,
-      "total": 2500
+      "total": 295
     },
     {
-      "bucket": "\u20b9100 - \u20b9150/hr",
-      "active_drivers": 0,
+      "bucket": "\u20b90 - \u20b920/hr",
+      "active_drivers": 356,
       "churned_drivers": 0,
-      "total": 0
+      "total": 356
     },
     {
-      "bucket": "\u20b9150 - \u20b9200/hr",
-      "active_drivers": 0,
+      "bucket": "\u20b920 - \u20b930/hr",
+      "active_drivers": 737,
       "churned_drivers": 0,
-      "total": 0
+      "total": 737
     },
     {
-      "bucket": "\u20b9200 - \u20b9250/hr",
-      "active_drivers": 0,
+      "bucket": "\u20b930 - \u20b940/hr",
+      "active_drivers": 656,
       "churned_drivers": 0,
-      "total": 0
+      "total": 656
     },
     {
-      "bucket": "> \u20b9250/hr",
-      "active_drivers": 0,
+      "bucket": "> \u20b940/hr",
+      "active_drivers": 456,
       "churned_drivers": 0,
-      "total": 0
+      "total": 456
     }
   ],
   "high_risk_roster": [
@@ -921,7 +921,7 @@
       "vehicle_type": "Bike",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.6,
-      "earnings_7d_drop_pct": -30.5,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -931,7 +931,7 @@
       "vehicle_type": "Cab",
       "platform_tier": "Bronze",
       "avg_daily_hours": 7.7,
-      "earnings_7d_drop_pct": -41.0,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -941,7 +941,7 @@
       "vehicle_type": "Cab",
       "platform_tier": "Bronze",
       "avg_daily_hours": 8.5,
-      "earnings_7d_drop_pct": -37.8,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -951,7 +951,7 @@
       "vehicle_type": "Cab",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.7,
-      "earnings_7d_drop_pct": -44.3,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -961,7 +961,7 @@
       "vehicle_type": "Bike",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.3,
-      "earnings_7d_drop_pct": -30.4,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -971,7 +971,7 @@
       "vehicle_type": "Bike",
       "platform_tier": "Silver",
       "avg_daily_hours": 9.0,
-      "earnings_7d_drop_pct": -29.5,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -981,7 +981,7 @@
       "vehicle_type": "Auto",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.5,
-      "earnings_7d_drop_pct": -36.0,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9150 H3 Relocation Bounty"
     },
@@ -991,7 +991,7 @@
       "vehicle_type": "Cab",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.6,
-      "earnings_7d_drop_pct": -41.7,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -1001,7 +1001,7 @@
       "vehicle_type": "Bike",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.0,
-      "earnings_7d_drop_pct": -44.2,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -1011,7 +1011,7 @@
       "vehicle_type": "Bike",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.7,
-      "earnings_7d_drop_pct": -43.7,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -1021,7 +1021,7 @@
       "vehicle_type": "Bike",
       "platform_tier": "Silver",
       "avg_daily_hours": 8.1,
-      "earnings_7d_drop_pct": -29.4,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -1031,7 +1031,7 @@
       "vehicle_type": "Cab",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.9,
-      "earnings_7d_drop_pct": -49.7,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -1041,7 +1041,7 @@
       "vehicle_type": "Auto",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.8,
-      "earnings_7d_drop_pct": -50.4,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9150 H3 Relocation Bounty"
     },
@@ -1051,7 +1051,7 @@
       "vehicle_type": "Bike",
       "platform_tier": "Silver",
       "avg_daily_hours": 7.9,
-      "earnings_7d_drop_pct": -41.8,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     },
@@ -1061,7 +1061,7 @@
       "vehicle_type": "Bike",
       "platform_tier": "Bronze",
       "avg_daily_hours": 7.5,
-      "earnings_7d_drop_pct": -44.5,
+      "rides_completed_30d": 0,
       "risk_bucket": "HIGH_CHURN_RISK",
       "recommended_action": "\u20b9200 Dry Zone Subsidy"
     }
