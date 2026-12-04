@@ -2,13 +2,6 @@
 
 > **One-line summary:** Analysed **183,812 ride requests** and **61,598 driver-day logs** from a simulated Bengaluru ride-hailing platform, using **Python, SQL and Power BI** to identify **morning-peak supply starvation and short-trip driver cancellations** and recommend **supply incentives for tech-corridor hexes and short-trip pricing changes**.
 
-## Live Project
-
-- **Interactive Dashboard:** Runs locally. Start the server in [How to Reproduce](#how-to-reproduce-the-analysis) and open `http://localhost:8080/index.html`.
-- **Power BI Report:** [Ride_Hailing_Liquidity_Dashboard.pbix](Ride_Hailing_Liquidity_Dashboard.pbix)
-- **SQL Queries:** [analytical_queries.sql](analytical_queries.sql), [schema_and_ddl.sql](schema_and_ddl.sql)
-- **Dataset:** Generated locally by [data_generator.py](data_generator.py). The CSVs are committed to this repository.
-
 ## Business Problem
 
 A ride-hailing platform in a dense urban market needed to understand why a large share of rider searches were not converting into completed rides, and why drivers were leaving the platform. Both affect revenue, rider experience, and driver retention.
