@@ -148,7 +148,7 @@ for i in range(len(surge_bins)-1):
     low, high = surge_bins[i], surge_bins[i+1]
     sub = df_requests[(df_requests['surge_multiplier'] >= low) & (df_requests['surge_multiplier'] < high)]
     if len(sub) > 0:
-        abandon = len(sub[sub['event_status'].isin(['SEARCHED', 'QUOTE_VIEWED', 'BROADCASTED'])])
+        abandon = len(sub[sub['event_status'].isin(['SEARCHED', 'QUOTE_VIEWED', 'BROADCASTED', 'CANCELLED_DRIVER', 'CANCELLED_RIDER'])])
         aband_pct = round(abandon / len(sub) * 100, 1)
         surge_elasticity.append({
             "surge_range": f"{low:.1f}x - {high:.1f}x",

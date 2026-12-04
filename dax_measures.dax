@@ -250,3 +250,32 @@ SWITCH(
     dim_drivers[Net Hourly Earnings (Rs/hr)] <= 40, "4) Rs 30 - 40/hr",
     "5) Over Rs 40/hr"
 )
+
+
+// ------------------------------------------------------------------------------
+// MEASURE 22: Unfulfilled Searches (Page 2 heatmap, counts)
+// Same unfulfilled set as Rider Abandonment and revenue leakage.
+// ------------------------------------------------------------------------------
+Unfulfilled Searches = 
+CALCULATE(
+    COUNTROWS(fct_ride_requests),
+    fct_ride_requests[event_status] IN {"SEARCHED", "QUOTE_VIEWED", "BROADCASTED", "CANCELLED_DRIVER", "CANCELLED_RIDER"}
+)
+
+
+// ------------------------------------------------------------------------------
+// CALCULATED COLUMN (add to fct_ride_requests, not as a measure)
+// Seven surge bands matching the web dashboard. Lower bound inclusive, upper exclusive.
+// Use with [Rider Abandonment Rate %] on the axis for the surge curve.
+// ------------------------------------------------------------------------------
+Surge Band = 
+SWITCH(
+    TRUE(),
+    fct_ride_requests[surge_multiplier] < 1.2, "1) 1.0x - 1.2x",
+    fct_ride_requests[surge_multiplier] < 1.5, "2) 1.2x - 1.5x",
+    fct_ride_requests[surge_multiplier] < 1.8, "3) 1.5x - 1.8x",
+    fct_ride_requests[surge_multiplier] < 2.2, "4) 1.8x - 2.2x",
+    fct_ride_requests[surge_multiplier] < 2.6, "5) 2.2x - 2.6x",
+    fct_ride_requests[surge_multiplier] < 3.0, "6) 2.6x - 3.0x",
+    "7) 3.0x - 3.5x"
+)
