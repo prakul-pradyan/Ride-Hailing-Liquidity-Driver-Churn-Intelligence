@@ -1,4 +1,6 @@
-# PowerBI 3-Page Executive Dashboard Blueprint & Wireframe Specification
+# Executive Dashboard Blueprint & Wireframe Specification
+
+All figures below are from the generated dataset (1–30 August 2026, 183,812 ride searches, 61,598 driver-day logs, 2,500 drivers). They match the web dashboard and the Power BI measures in `dax_measures.dax`.
 
 ## Executive UI/UX Design System & Aesthetic Standard
 
@@ -25,18 +27,18 @@ Provide C-Suite executives (VP of Operations, Chief Commercial Officer) with rea
 +-----------------------------------------------------------------------------------------------------------------------+
 |  KPI CARD 1             |  KPI CARD 2             |  KPI CARD 3             |  KPI CARD 4             | KPI CARD 5     |
 |  Fulfillment Rate %     |  Rider Abandonment Rate %| Gross Revenue Leakage   | Driver Hourly Earnings  | Active Drivers |
-|  54.2%  (-12.4% vs Target)| 31.8%  (+8.2% YoY)      | ₹18.4M (Peak Leakage)   | ₹214 / Online Hour      | 2,206 Active   |
+|  44.77%  (Peak 08:00-11:59: 33.0%) | 55.23%           | ₹35.69M (30-day lost value) | ₹26.90 / Online Hour | 2,206 Active |
 |  [ Trendline Sparkline ] |  [ Trendline Sparkline ]| [ Trendline Sparkline ] | [ Trendline Sparkline ] | [ KPI Badge ]  |
 +---------------------------------------------------+-------------------------------------------------------------------+
 |  VISUAL 1: Geospatial H3 Hexagon Heatmap          |  VISUAL 2: Peak-Hour Hourly Demand vs Fulfillment Trendline        |
 |  (Mapbox / Icon Map Custom Visual - Resolution 8) |  (Dual Axis Clustered Column & Line Chart)                        |
 |                                                   |                                                                   |
 |  * Red Hexes: Supply Starvation (Match < 55%)     |  Column: Total Ride Searches                                      |
-|  * Amber Hexes: Balanced Liquidity (55% - 75%)    |  Line: Fulfillment Rate % (Spikes down at 08:30 - 10:30 AM)       |
+|  * Amber Hexes: Balanced Liquidity (55% - 75%)    |  Line: Fulfillment Rate % (lowest 08:00 - 11:59 AM)               |
 |  * Green Hexes: High Liquidity (> 75%)            |                                                                   |
 |                                                   |  [ 00:00 ] [ 04:00 ] [ 08:00 Peak ] [ 12:00 ] [ 16:00 ] [ 20:00 ] |
 +---------------------------------------------------+-------------------------------------------------------------------+
-|  VISUAL 3: Top 10 Supply-Starved Hexagon Matrix   |  VISUAL 4: Demand-to-Supply Ratio vs Surge Elasticity Scatter Plot|
+|  VISUAL 3: Top Supply-Starved Hexagon Matrix      |  VISUAL 4: Demand-to-Supply Ratio vs Surge Elasticity Scatter Plot|
 |  (Interactive Data Table with In-Cell Bars)       |  (Scatter Plot with Reference Quadrants)                          |
 |  Hex ID | Locality | Demand | Ratio | Leakage (₹)  |  X-Axis: Demand/Supply Ratio | Y-Axis: Surge Multiplier           |
 +-----------------------------------------------------------------------------------------------------------------------+
@@ -51,7 +53,7 @@ Provide C-Suite executives (VP of Operations, Chief Commercial Officer) with rea
 # Page 2: Hyperlocal Funnel & Drop-off Diagnostic
 
 ### Objective
-Enable Operations Leads and Data Analysts to diagnose exact drop-off stages in the rider journey (App Open -> Search -> Broadcast -> Accept -> Complete) and isolate driver cancellation triggers.
+Enable Operations Leads and Data Analysts to diagnose exact drop-off stages in the rider journey (Search -> Quote Viewed -> Broadcast -> Accept -> Complete) and isolate driver cancellation triggers.
 
 ```
 +-----------------------------------------------------------------------------------------------------------------------+
@@ -60,53 +62,53 @@ Enable Operations Leads and Data Analysts to diagnose exact drop-off stages in t
 |  VISUAL 1: Multi-Stage Event Conversion Funnel    |  VISUAL 2: Driver Cancellation Reasons Breakdown                  |
 |  (Horizontal Funnel Chart Segmented by Vehicle)   |  (Donut / Horizontal Bar Chart)                                   |
 |                                                   |                                                                   |
-|  1. SEARCHED           [ 183,812 ] (100.0%)       |  * SHORT_TRIP_PAYOFF (<1.5km)   : 48.2%  [Red Bar]                 |
-|  2. QUOTE_VIEWED       [ 165,430 ] ( 90.0%)       |  * DRY_ZONE_DROP                : 28.6%  [Amber Bar]               |
-|  3. BROADCASTED        [ 134,180 ] ( 73.0%)       |  * LONG_WAIT_TIME               : 14.8%  [Gray Bar]                |
-|  4. ACCEPTED           [  79,160 ] ( 43.1%) <---!!|  * DRIVER_NO_SHOW               :  8.4%  [Gray Bar]                |
-|  5. COMPLETED          [  72,830 ] ( 39.6%)       |                                                                   |
+|  1. SEARCHED           [ 183,812 ] (100.0%)       |  * SHORT_TRIP_PAYOFF            : 46.5%  [Red Bar]                 |
+|  2. QUOTE_VIEWED       [ 174,782 ] ( 95.1%)       |  * LONG_WAIT_TIME               : 25.4%  [Amber Bar]               |
+|  3. BROADCASTED        [ 146,587 ] ( 79.7%)       |  * DRY_ZONE_DROP                : 14.4%  [Gray Bar]                |
+|  4. ACCEPTED           [ 107,537 ] ( 58.5%)       |  * DRIVER_LONG_ETA              : 13.6%  [Gray Bar]                |
+|  5. COMPLETED          [  82,294 ] ( 44.8%) <---!!|                                                                   |
 +---------------------------------------------------+-------------------------------------------------------------------+
 |  VISUAL 3: Unfulfilled Demand Matrix              |  VISUAL 4: Dynamic Surge Elasticity Index Scatter                 |
 |  (Heatmap Grid: Pickup Hex vs Hour of Day)        |  (Scatter Plot: Surge Multiplier vs Rider Abandonment Rate %)     |
 |                                                   |                                                                   |
-|  Rows: Locality Name / H3 Hex                     |  X-Axis: Surge Multiplier (1.0x to 3.5x)                          |
-|  Cols: 08:00 | 08:30 | 09:00 | 09:30 | 10:00        |  Y-Axis: Rider Abandonment Rate %                                 |
-|  Cells: Heat Intensity (Dark Red = 70%+ Drop-off) |  Interpretation: Sharp curve upward past 2.2x surge (Price wall)  |
+|  Rows: Locality Name / H3 Hex (35 hexes)          |  X-Axis: Surge Multiplier (1.0x to 3.5x)                          |
+|  Cols: 00:00 to 23:00                             |  Y-Axis: Rider Abandonment Rate %                                 |
+|  Cells: Dark Red = more unfulfilled searches      |  Interpretation: Abandonment rises sharply past 2.2x surge        |
 +-----------------------------------------------------------------------------------------------------------------------+
 ```
 
 ### Visual Specifications & Interaction Flow
-1. **Vehicle Slicer Toggle**: Toggle between **Auto**, **Bike**, and **Cab** to observe that Auto driver cancellations spike on short trips (< 1.5 km), whereas Cab cancellations spike on traffic-heavy corridors.
+1. **Vehicle Slicer Toggle**: Toggle between **All**, **Auto**, **Bike**, and **Cab** to compare funnel drop-offs and unfulfilled demand by vehicle type. Only requests with a matched driver have a vehicle type, so the vehicle views sum to less than **All**.
 
 ---
 
 # Page 3: Supply-Side Unit Economics & Driver Retention
 
 ### Objective
-Provide Fleet Operations & Business Strategists with deep visibility into driver hourly earnings, platform commission vs SaaS subscription net impact, and predictive churn risk clusters.
+Provide Fleet Operations & Business Strategists with deep visibility into driver hourly earnings, platform commission vs SaaS subscription net impact, and driver churn.
 
 ```
 +-----------------------------------------------------------------------------------------------------------------------+
 |  PAGE 3: SUPPLY-SIDE UNIT ECONOMICS & DRIVER CHURN ENGINE              [ Slicer: Tier ] [ Slicer: Churn Status ]    |
 +-----------------------------------------------------------------------------------------------------------------------+
 |  KPI CARD 1             |  KPI CARD 2             |  KPI CARD 3             |  KPI CARD 4                             |
-|  7D Rolling Retention % |  Net Hourly Productivity| Avg Idle Deadhead Min   | High-Risk Churn Drivers                 |
-|  86.4%  (-4.1% MoM)     |  ₹214.50 / Hour         | 18.2 Mins / Trip        | 294 Drivers                             |
+|  Active Drivers         |  Net Hourly Productivity|  Churned Drivers        |  Avg Hours Online / Day                 |
+|  2,206  (88.2%)         |  ₹26.90 / Hour          |  294  (11.8%)           |  7.7 hrs                                |
 +---------------------------------------------------+-------------------------------------------------------------------+
 |  VISUAL 1: Driver Net Hourly Earnings Distribution|  VISUAL 2: Business Model Unit Economics Comparison               |
-|  (Histogram / Bar Chart: ₹/Hour Buckets)          |  (Side-by-Side Clustered Bar: Rapido vs Namma Yatri)              |
+|  (Histogram / Bar Chart: ₹/Hour Buckets)          |  (Side-by-Side Comparison: Commission vs Subscription)            |
 |                                                   |                                                                   |
-|  Buckets: <₹100 | ₹100-150 | ₹150-200 | ₹200-250 |   * Gross Earnings: Equal (₹1,800/day)                             |
-|  * Churned drivers concentrated in <₹120/hr zone  |   * Rapido Take-Rate (18%): Net ₹1,274 / day                      |
-|                                                   |   * Namma Yatri SaaS (₹30 flat): Net ₹1,570 / day (+23% Driver Net)|
+|  Buckets: < ₹0 (net loss) | ₹0-20 | ₹20-30 | ₹30-40 | > ₹40 |   * Gross Earnings: ₹420.29 per active driver-day               |
+|  * All 294 churned drivers sit in the net-loss bucket;            |   * Rapido take-rate (18%): net ₹212.96 / day                   |
+|    63% of active drivers earn ₹20-40 / hr                         |   * Namma Yatri SaaS (₹30 flat): net ₹258.61 / day (+21.4%)     |
 +---------------------------------------------------+-------------------------------------------------------------------+
-|  VISUAL 3: Churn Risk Cluster Matrix              |  VISUAL 4: Actionable High-Risk Churn Driver Roster               |
-|  (Scatter: 7D Rolling Hours vs Earnings Drop %)   |  (Interactive Roster Table with Retention Campaign Flags)         |
+|  VISUAL 3: Driver Hours vs Earnings Cluster       |  VISUAL 4: High-Risk Churn Driver Roster                          |
+|  (Scatter: Avg Daily Hours vs Net Hourly Earnings)|  (Interactive Roster Table with Retention Campaign Flags)         |
 |                                                   |                                                                   |
-|  * Quadrant 1 (Top Left) : HIGH RISK (Low Hours)  |  Driver ID | Name | Tier | Vehicle | 7D Earnings Drop | Rec. Action |
-|  * Quadrant 2 (Bottom Right): HEALTHY ACTIVE      |  DRV_00412 | Shiva| Silver| Auto  |  -42.5%          | ₹150 Reloc. |
+|  * Churned drivers: 7.8 hrs online, zero earnings |  Driver ID | Name | Tier | Vehicle | Rides (30D) | Rec. Action    |
+|  * Active drivers: 7.7 hrs online, ₹31 / hr avg   |  DRV_00005 | Syed Joshi | Silver | Bike | 0 | ₹200 Dry Zone  |
 +-----------------------------------------------------------------------------------------------------------------------+
 ```
 
 ### Visual Specifications & Interaction Flow
-1. **Retention Campaign Trigger**: Clicking a driver row in **Visual 4** expands historical trip logs and generates a dynamic repositioning bonus recommendation.
+1. **Retention Flag**: Clicking **Flag for Review** on a driver row in **Visual 4** shows the recommended action. It does not send anything to the driver; a notification workflow would need to be built separately.

@@ -200,9 +200,28 @@ function renderSparkline(canvasId, dataPoints, color) {
 // ==============================================================================
 // PAGE 2 RENDERER
 // ==============================================================================
+function renderHeatmap(vehicleType = "All") {
+    const container = document.getElementById("unfulfilledHeatmap");
+    const rows = dashboardData.unfulfilled_heatmap[vehicleType] || dashboardData.unfulfilled_heatmap["All"];
+    const maxValue = Math.max(1, ...rows.flatMap(r => r.values));
+
+    const hourHeaders = Array.from({ length: 24 }, (_, h) => `<div class="heat-hour">${String(h).padStart(2, "0")}</div>`).join("");
+    const cells = rows.map(row => {
+        const label = `<div class="heat-label" title="${row.locality_name}">${row.locality_name}</div>`;
+        const tiles = row.values.map((v, h) => {
+            const alpha = v === 0 ? 0.03 : 0.1 + (v / maxValue) * 0.85;
+            return `<div class="heat-cell" style="background: rgba(239, 68, 68, ${alpha.toFixed(2)})" title="${row.locality_name}, ${String(h).padStart(2, "0")}:00: ${v} unfulfilled"></div>`;
+        }).join("");
+        return label + tiles;
+    }).join("");
+
+    container.innerHTML = `<div class="heat-grid"><div></div>${hourHeaders}${cells}</div>`;
+}
+
 function renderPage2(vehicleType = "All") {
     if (!dashboardData) return;
-    
+    renderHeatmap(vehicleType);
+
     // Funnel Visual
     const funnelData = dashboardData.funnel[vehicleType] || dashboardData.funnel["All"];
     const funnelContainer = document.getElementById("funnelVisual");
@@ -335,12 +354,12 @@ function renderPage3() {
             <td><strong class="text-rose">${d.rides_completed_30d}</strong></td>
             <td><span class="badge danger">${d.risk_bucket}</span></td>
             <td>${d.recommended_action}</td>
-            <td><button class="btn-trigger" onclick="triggerAction('${d.driver_id}', '${d.name}')">Send Bounty</button></td>
+            <td><button class="btn-trigger" onclick="triggerAction('${d.driver_id}', '${d.name}', '${d.recommended_action}')">Flag for Review</button></td>
         `;
         rosterBody.appendChild(tr);
     });
 }
 
-function triggerAction(driverId, name) {
-    alert(`⚡ Relocation Bounty Triggered!\nSent ₹150 H3 relocation incentive notification to Driver ${name} (${driverId}).`);
+function triggerAction(driverId, name, recommendedAction) {
+    alert(`Demo only: nothing was sent.\nDriver ${name} (${driverId}) is flagged for review: ${recommendedAction}.`);
 }

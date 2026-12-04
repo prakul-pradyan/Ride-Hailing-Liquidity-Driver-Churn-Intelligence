@@ -129,6 +129,8 @@ The dashboard was designed for **operations leadership** to:
 
 ![Executive liquidity and fulfilment page](assets/dashboard-page1.png)
 
+![Hyperlocal funnel and unfulfilled demand page](assets/dashboard-page2.png)
+
 ![Unit economics and driver retention page](assets/dashboard-page3.png)
 
 ## Repository Structure

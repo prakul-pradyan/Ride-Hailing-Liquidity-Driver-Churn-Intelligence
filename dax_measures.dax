@@ -51,13 +51,14 @@ RETURN
 
 // ------------------------------------------------------------------------------
 // MEASURE 2: Rider Abandonment Rate %
-// Formula: (Unfulfilled Requests [Searched, Quote Viewed, Broadcast Timeout] / Total Searches) * 100
+// Formula: (Unfulfilled Requests [Searched, Quote Viewed, Broadcasted, Cancelled by Driver or Rider] / Total Searches) * 100
+// Matches the web dashboard and the unfulfilled set used for revenue leakage
 // ------------------------------------------------------------------------------
-Rider Abandonment Rate % = 
+Rider Abandonment Rate % =
 VAR _Searches = [Total Ride Searches]
 VAR _Abandoned = CALCULATE(
     COUNTROWS(fct_ride_requests),
-    fct_ride_requests[event_status] IN {"SEARCHED", "QUOTE_VIEWED", "BROADCASTED"}
+    fct_ride_requests[event_status] IN {"SEARCHED", "QUOTE_VIEWED", "BROADCASTED", "CANCELLED_DRIVER", "CANCELLED_RIDER"}
 )
 RETURN
     DIVIDE(_Abandoned, _Searches, 0) * 100

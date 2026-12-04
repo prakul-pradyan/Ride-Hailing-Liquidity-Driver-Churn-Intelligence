@@ -66,7 +66,7 @@ for idx, h_row in df_hexagons.iterrows():
     tot = len(sub)
     comp = len(sub[sub['event_status'] == 'COMPLETED'])
     match_rate = round((comp / tot * 100), 2) if tot > 0 else 0
-    leakage = round(sub[sub['event_status'].isin(['SEARCHED', 'QUOTE_VIEWED', 'BROADCASTED', 'CANCELLED_DRIVER'])]['estimated_fare'].sum(), 2)
+    leakage = round(sub[sub['event_status'].isin(['SEARCHED', 'QUOTE_VIEWED', 'BROADCASTED', 'CANCELLED_DRIVER', 'CANCELLED_RIDER'])]['estimated_fare'].sum(), 2)
     avg_surge = round(sub['surge_multiplier'].mean(), 2) if tot > 0 else 1.0
     
     # Calculate demand/supply ratio
@@ -117,6 +117,23 @@ funnel_by_vehicle = {
     "Auto": get_funnel(df_req_vehicle[df_req_vehicle['vehicle_type'] == 'Auto']),
     "Bike": get_funnel(df_req_vehicle[df_req_vehicle['vehicle_type'] == 'Bike']),
     "Cab": get_funnel(df_req_vehicle[df_req_vehicle['vehicle_type'] == 'Cab'])
+}
+
+# 4b. Unfulfilled Demand Heatmap (Pickup Hexagon x Hour, Overall & By Vehicle Type)
+def get_heatmap(df_subset):
+    unfulfilled = df_subset[df_subset['event_status'].isin(['SEARCHED', 'QUOTE_VIEWED', 'BROADCASTED', 'CANCELLED_DRIVER', 'CANCELLED_RIDER'])]
+    counts = unfulfilled.groupby(['pickup_h3', 'hour']).size()
+    rows = []
+    for _, h_row in df_hexagons.iterrows():
+        values = [int(counts.get((h_row['h3_hex_id'], h), 0)) for h in range(24)]
+        rows.append({"locality_name": h_row['locality_name'], "values": values})
+    return rows
+
+heatmap_by_vehicle = {
+    "All": get_heatmap(df_requests),
+    "Auto": get_heatmap(df_req_vehicle[df_req_vehicle['vehicle_type'] == 'Auto']),
+    "Bike": get_heatmap(df_req_vehicle[df_req_vehicle['vehicle_type'] == 'Bike']),
+    "Cab": get_heatmap(df_req_vehicle[df_req_vehicle['vehicle_type'] == 'Cab'])
 }
 
 # 5. Cancellation Reasons Breakdown
@@ -198,6 +215,7 @@ output_json = {
     "hourly_trend": hourly_trend,
     "hexagons": hex_summary,
     "funnel": funnel_by_vehicle,
+    "unfulfilled_heatmap": heatmap_by_vehicle,
     "cancel_reasons": cancel_reasons_list,
     "surge_elasticity": surge_elasticity,
     "earnings_distribution": dist_hist,
