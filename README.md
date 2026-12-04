@@ -32,7 +32,7 @@ I independently:
 - Wrote analytical SQL covering fulfilment, liquidity, deadheading and churn, and validated it with an executable SQLite test.
 - Wrote DAX measures for fulfilment rate, revenue leakage and surge elasticity.
 - Built a 3-page interactive dashboard (HTML, CSS, Chart.js) and a Power BI report.
-- Documented the semantic model, dashboard wireframes and an executive case memo.
+- Documented the semantic model and dashboard wireframes.
 
 ## Dataset
 
@@ -146,7 +146,6 @@ The dashboard was designed for **operations leadership** to:
 ├── dax_measures.dax              # Power BI DAX measures
 ├── powerbi_semantic_model.md     # Power BI semantic model and star schema
 ├── dashboard_wireframe_spec.md   # Dashboard wireframes and UI/UX spec
-├── executive_case_memo.md        # Executive memo and strategy
 └── Ride_Hailing_Liquidity_Dashboard.pbix   # Power BI report
 ```
 
