@@ -206,3 +206,47 @@ DIVIDE(
     [Commission Model Take-Home (18%, Rs/day)],
     0
 ) * 100
+
+
+// ------------------------------------------------------------------------------
+// MEASURE 21: Active Driver Count (Page 3 card)
+// Counts only Active drivers. Use this instead of counting all dim_drivers rows.
+// ------------------------------------------------------------------------------
+Active Drivers Count = 
+CALCULATE(
+    DISTINCTCOUNT(dim_drivers[driver_id]),
+    dim_drivers[status] = "Active"
+)
+
+
+// ------------------------------------------------------------------------------
+// CALCULATED COLUMN (add to dim_drivers, not as a measure)
+// Net hourly earnings per driver over the 30-day window, matching the web dashboard:
+// (gross - fuel/deadhead - platform fee) / hours online
+// ------------------------------------------------------------------------------
+Net Hourly Earnings (Rs/hr) = 
+VAR _Hours = CALCULATE(SUM(fct_driver_daily_logs[hours_online]))
+VAR _Net =
+    CALCULATE(
+        SUM(fct_driver_daily_logs[gross_earnings])
+        - SUM(fct_driver_daily_logs[fuel_deadhead_cost])
+        - SUM(fct_driver_daily_logs[platform_fee_or_sub])
+    )
+RETURN
+    DIVIDE(_Net, _Hours, 0)
+
+
+// ------------------------------------------------------------------------------
+// CALCULATED COLUMN (add to dim_drivers)
+// Earnings bands matching the web dashboard. Upper bounds are inclusive,
+// so exactly Rs 0 falls in the net-loss band, as in the Python version.
+// ------------------------------------------------------------------------------
+Earnings Bucket = 
+SWITCH(
+    TRUE(),
+    dim_drivers[Net Hourly Earnings (Rs/hr)] <= 0, "1) Net loss (<= Rs 0/hr)",
+    dim_drivers[Net Hourly Earnings (Rs/hr)] <= 20, "2) Rs 0 - 20/hr",
+    dim_drivers[Net Hourly Earnings (Rs/hr)] <= 30, "3) Rs 20 - 30/hr",
+    dim_drivers[Net Hourly Earnings (Rs/hr)] <= 40, "4) Rs 30 - 40/hr",
+    "5) Over Rs 40/hr"
+)
