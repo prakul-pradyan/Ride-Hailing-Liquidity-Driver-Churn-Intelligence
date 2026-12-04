@@ -168,3 +168,41 @@ CALCULATE(
     DISTINCTCOUNT(dim_drivers[driver_id]),
     dim_drivers[status] = "Churned"
 )
+
+
+// ------------------------------------------------------------------------------
+// MEASURE 20: Business Model Take-Home Comparison (per Active Driver-Day)
+// Matches the web dashboard (Page 3): averages over active driver-day logs,
+// 18% commission vs flat Rs 30 daily SaaS subscription. Fuel and deadhead cost
+// is deducted in both models.
+// ------------------------------------------------------------------------------
+Avg Active Driver Gross Earnings (Rs/day) =
+CALCULATE(
+    AVERAGE(fct_driver_daily_logs[gross_earnings]),
+    dim_drivers[status] = "Active"
+)
+
+Avg Active Driver Fuel & Deadhead Cost (Rs/day) =
+CALCULATE(
+    AVERAGE(fct_driver_daily_logs[fuel_deadhead_cost]),
+    dim_drivers[status] = "Active"
+)
+
+Commission Model Take-Home (18%, Rs/day) =
+VAR _Gross = [Avg Active Driver Gross Earnings (Rs/day)]
+VAR _TakeRate = 0.18
+RETURN
+    _Gross - (_Gross * _TakeRate) - [Avg Active Driver Fuel & Deadhead Cost (Rs/day)]
+
+SaaS Model Take-Home (Rs 30/day, Rs/day) =
+VAR _Gross = [Avg Active Driver Gross Earnings (Rs/day)]
+VAR _DailyFee = 30
+RETURN
+    _Gross - _DailyFee - [Avg Active Driver Fuel & Deadhead Cost (Rs/day)]
+
+SaaS Uplift vs Commission % =
+DIVIDE(
+    [SaaS Model Take-Home (Rs 30/day, Rs/day)] - [Commission Model Take-Home (18%, Rs/day)],
+    [Commission Model Take-Home (18%, Rs/day)],
+    0
+) * 100
