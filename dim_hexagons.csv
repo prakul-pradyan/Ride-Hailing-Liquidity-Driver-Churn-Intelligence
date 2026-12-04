@@ -1,0 +1,36 @@
+h3_hex_id,locality_name,zone_type,latitude,longitude,is_tech_hub,is_dry_zone
+88618923a9268,Koramangala 5th Block - Hex 1,Tech Park & Commercial,12.93743,77.6169,True,False
+88618923a326c,Koramangala 5th Block - Hex 2,Tech Park & Commercial,12.9316,77.62007,True,False
+88618923aa273,Koramangala 5th Block - Hex 3,Tech Park & Commercial,12.93898,77.62733,True,False
+88618923a62a2,Bellandur ORR - Hex 1,Tech Park,12.93417,77.67449,True,False
+886189239e2a1,Bellandur ORR - Hex 2,Tech Park,12.92665,77.67358,True,False
+886189239b2a9,Bellandur ORR - Hex 3,Tech Park,12.9234,77.68119,True,False
+88618923a02b3,Kadubeesanahalli / Embassy TechVillage - Hex 1,Tech Park,12.92892,77.69148,True,False
+88618923aa2b9,Kadubeesanahalli / Embassy TechVillage - Hex 2,Tech Park,12.9389,77.69702,True,False
+88618923a42b9,Kadubeesanahalli / Embassy TechVillage - Hex 3,Tech Park,12.93203,77.69773,True,False
+88618923ce2e6,Whitefield ITPL - Hex 1,Tech Park,12.97475,77.742,True,False
+88618923ce2f1,Whitefield ITPL - Hex 2,Tech Park,12.97469,77.75307,True,False
+88618923c72e8,Whitefield ITPL - Hex 3,Tech Park,12.96724,77.74439,True,False
+8861892397281,HSR Layout Sector 1 - Hex 1,Residential & Startups,12.91942,77.64199,False,False
+886189238927e,HSR Layout Sector 1 - Hex 2,Residential & Startups,12.90558,77.63815,False,False
+8861892395286,HSR Layout Sector 1 - Hex 3,Residential & Startups,12.91766,77.64626,False,False
+8861892352297,Electronic City Phase 1 - Hex 1,Tech Park,12.85011,77.66388,True,False
+886189234d29b,Electronic City Phase 1 - Hex 2,Tech Park,12.84578,77.66777,True,False
+886189234b295,Electronic City Phase 1 - Hex 3,Tech Park,12.84326,77.66103,True,False
+88618923d7282,Indiranagar 100ft Road - Hex 1,Commercial & Nightlife,12.98367,77.6427,False,False
+88618923d8282,Indiranagar 100ft Road - Hex 2,Commercial & Nightlife,12.98419,77.64204,False,False
+88618923d5279,Indiranagar 100ft Road - Hex 3,Commercial & Nightlife,12.98167,77.63353,False,False
+88618923ba2b6,Marathahalli Multiplex - Hex 1,Transit Hub,12.95485,77.69403,False,False
+88618923b82b5,Marathahalli Multiplex - Hex 2,Transit Hub,12.95248,77.69312,False,False
+88618923902aa,Sarjapur Road Wipro Gate - Hex 1,Tech Park & Residential,12.91247,77.68284,True,False
+886189238c2a8,Sarjapur Road Wipro Gate - Hex 2,Tech Park & Residential,12.90822,77.68035,True,False
+886189238a2b3,Sarjapur Road Wipro Gate - Hex 3,Tech Park & Residential,12.90657,77.69199,True,False
+88618923ae2ec,Varthur outskirts - Hex 1,Low Demand Suburban,12.94297,77.74875,False,True
+88618923a72ee,Varthur outskirts - Hex 2,Low Demand Suburban,12.93534,77.75067,False,True
+88618923a72e9,Varthur outskirts - Hex 3,Low Demand Suburban,12.93521,77.74507,False,True
+8861892311305,Attibele Industrial Zone - Hex 1,Low Demand Suburban,12.78593,77.77344,False,True
+886189230b306,Attibele Industrial Zone - Hex 2,Low Demand Suburban,12.77901,77.77415,False,True
+886189230f307,Attibele Industrial Zone - Hex 3,Low Demand Suburban,12.78359,77.77562,False,True
+886189240724d,Hebbal Outer Ring - Hex 1,Transit Corridor,13.03146,77.58951,False,False
+8861892408251,Hebbal Outer Ring - Hex 2,Transit Corridor,13.03285,77.59328,False,False
+886189240725c,Hebbal Outer Ring - Hex 3,Transit Corridor,13.03118,77.60409,False,False

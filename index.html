@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerBI Executive Suite | Hyperlocal Ride-Hailing Liquidity & Churn Diagnostic</title>
+    <!-- Google Fonts & Chart.js -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER BAR -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="logo-icon">⚡</div>
+            <div>
+                <h1>Hyperlocal Urban Mobility Diagnostic Engine</h1>
+                <p class="subtitle">PowerBI Executive BI Suite • Bengaluru Corridors (H3 Res 8)</p>
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <div class="live-badge">
+                <span class="pulse-dot"></span> LIVE EVENT STREAM (183.8k Requests)
+            </div>
+            
+            <div class="filter-group">
+                <label>Corridor:</label>
+                <select id="corridorFilter" class="glass-select">
+                    <option value="ALL">All Tech Corridors</option>
+                    <option value="Whitefield">Whitefield ITPL</option>
+                    <option value="Bellandur">Bellandur ORR</option>
+                    <option value="Koramangala">Koramangala</option>
+                    <option value="HSR">HSR Layout</option>
+                    <option value="Electronic City">Electronic City</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Date Range:</label>
+                <select id="dateFilter" class="glass-select">
+                    <option value="30D">Last 30 Days (Aug 2026)</option>
+                    <option value="PEAK">Morning Peak Only (08:00-11:30)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-tabs">
+        <button class="tab-btn active" data-page="page1">
+            <span class="tab-icon">📊</span> Page 1: Executive Liquidity & Fulfillment
+        </button>
+        <button class="tab-btn" data-page="page2">
+            <span class="tab-icon">🔻</span> Page 2: Hyperlocal Funnel Diagnostic
+        </button>
+        <button class="tab-btn" data-page="page3">
+            <span class="tab-icon">🚘</span> Page 3: Unit Economics & Driver Retention
+        </button>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="content-container">
+
+        <!-- =================================================================== -->
+        <!-- PAGE 1: EXECUTIVE LIQUIDITY OVERVIEW -->
+        <!-- =================================================================== -->
+        <section id="page1" class="page-section active">
+            <!-- TOP KPI CARDS -->
+            <div class="kpi-grid">
+                <div class="kpi-card border-rose">
+                    <div class="kpi-header">
+                        <span>FULFILLMENT RATE %</span>
+                        <span class="badge danger">ALERT (-12.4%)</span>
+                    </div>
+                    <div class="kpi-value" id="kpiFulfillment">54.2%</div>
+                    <div class="kpi-subtext">Peak Morning SLA Target: 85.0%</div>
+                    <div class="sparkline-container"><canvas id="sparkFulfillment"></canvas></div>
+                </div>
+
+                <div class="kpi-card border-amber">
+                    <div class="kpi-header">
+                        <span>RIDER ABANDONMENT RATE %</span>
+                        <span class="badge warning">HIGH (+8.2%)</span>
+                    </div>
+                    <div class="kpi-value" id="kpiAbandonment">31.8%</div>
+                    <div class="kpi-subtext">Price & Broadcast Timeout Abandonment</div>
+                    <div class="sparkline-container"><canvas id="sparkAbandonment"></canvas></div>
+                </div>
+
+                <div class="kpi-card border-rose">
+                    <div class="kpi-header">
+                        <span>GROSS REVENUE LEAKAGE (₹)</span>
+                        <span class="badge danger">LEAKAGE</span>
+                    </div>
+                    <div class="kpi-value" id="kpiLeakage">₹18.42M</div>
+                    <div class="kpi-subtext">30-Day Total Lost Booking Value</div>
+                    <div class="sparkline-container"><canvas id="sparkLeakage"></canvas></div>
+                </div>
+
+                <div class="kpi-card border-cyan">
+                    <div class="kpi-header">
+                        <span>HOURLY DRIVER PRODUCTIVITY</span>
+                        <span class="badge info">STABLE</span>
+                    </div>
+                    <div class="kpi-value" id="kpiProductivity">₹214.50</div>
+                    <div class="kpi-subtext">Net Earnings / Online Hour</div>
+                    <div class="sparkline-container"><canvas id="sparkProductivity"></canvas></div>
+                </div>
+
+                <div class="kpi-card border-emerald">
+                    <div class="kpi-header">
+                        <span>ACTIVE DRIVER FLEET</span>
+                        <span class="badge success">ACTIVE</span>
+                    </div>
+                    <div class="kpi-value" id="kpiActiveDrivers">2,206</div>
+                    <div class="kpi-subtext">294 High-Risk Churned Drivers</div>
+                    <div class="sparkline-container"><canvas id="sparkDrivers"></canvas></div>
+                </div>
+            </div>
+
+            <!-- VISUAL ROW 1 -->
+            <div class="visual-row grid-2-1">
+                <!-- 24-HOUR HOURLY DEMAND VS FULFILLMENT -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Hourly Ride Searches vs Match Fulfillment Rate %</h3>
+                        <span class="header-info">Spikes down during morning peak (08:00 - 11:30 AM)</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="hourlyTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- HYPERLOCAL SPATIAL HEATMAP MATRIX -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>H3 Resolution 8 Spatial Hexagon Grid</h3>
+                        <span class="header-info">Red = Starvation (Match < 55%)</span>
+                    </div>
+                    <div id="spatialHexGrid" class="spatial-grid-container"></div>
+                </div>
+            </div>
+
+            <!-- VISUAL ROW 2: TOP SUPPLY-STARVED HEXES TABLE -->
+            <div class="visual-row">
+                <div class="glass-card full-width">
+                    <div class="card-header">
+                        <h3>Top Supply-Starved H3 Hexagons (Demand-to-Supply Ratio > 2.5)</h3>
+                        <span class="header-info">Source: Query B SQL Engine Analysis</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="glass-table" id="starvedHexTable">
+                            <thead>
+                                <tr>
+                                    <th>Hex ID</th>
+                                    <th>Locality Name</th>
+                                    <th>Zone Type</th>
+                                    <th>Total Demand</th>
+                                    <th>Supply Matches</th>
+                                    <th>Demand/Supply Ratio</th>
+                                    <th>Match Rate</th>
+                                    <th>Avg Surge</th>
+                                    <th>Revenue Leakage (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- PAGE 2: HYPERLOCAL FUNNEL DIAGNOSTIC -->
+        <!-- =================================================================== -->
+        <section id="page2" class="page-section">
+            <div class="section-controls">
+                <span class="section-title">Segment Funnel by Vehicle Class:</span>
+                <div class="btn-group" id="vehicleSlicers">
+                    <button class="btn-slicer active" data-vehicle="All">All Vehicles</button>
+                    <button class="btn-slicer" data-vehicle="Auto">🛺 Auto</button>
+                    <button class="btn-slicer" data-vehicle="Bike">🏍️ Bike</button>
+                    <button class="btn-slicer" data-vehicle="Cab">🚖 Cab</button>
+                </div>
+            </div>
+
+            <div class="visual-row grid-1-1">
+                <!-- MULTI-STAGE FUNNEL CHART -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Lifecycle Event Stage Drop-off Funnel</h3>
+                        <span class="header-info">Critical bottleneck at Broadcast $\rightarrow$ Accept</span>
+                    </div>
+                    <div class="funnel-container" id="funnelVisual"></div>
+                </div>
+
+                <!-- DRIVER CANCELLATION REASONS -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Top Driver Cancellation Trigger Breakdown</h3>
+                        <span class="header-info">Short Trips (< 1.5 km) dominate cancellations</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="cancelReasonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-row grid-1-1">
+                <!-- DYNAMIC SURGE ELASTICITY CHART -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Dynamic Surge Elasticity Curve (Surge Multiplier vs Abandonment %)</h3>
+                        <span class="header-info">Price-wall sharp increase past 2.2x multiplier</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="surgeElasticityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- HOURLY UNFULFILLED DEMAND HEATMAP -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Unfulfilled Demand Heatmap (Pickup Locality vs Hour)</h3>
+                        <span class="header-info">Intensity indicates lost revenue volume</span>
+                    </div>
+                    <div class="heatmap-container" id="unfulfilledHeatmap"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- PAGE 3: UNIT ECONOMICS & DRIVER RETENTION -->
+        <!-- =================================================================== -->
+        <section id="page3" class="page-section">
+            <div class="visual-row grid-1-1">
+                <!-- DRIVER HOURLY EARNINGS HISTOGRAM -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Driver Net Hourly Earnings Distribution (₹ / Online Hour)</h3>
+                        <span class="header-info">Churned drivers concentrated in < ₹100/hr zone</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="earningsDistChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- BUSINESS MODEL UNIT ECONOMICS COMPARISON -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Business Model Economics: Rapido vs Namma Yatri</h3>
+                        <span class="header-info">18% Take-Rate Commission vs ₹30 Flat Daily SaaS Subscription</span>
+                    </div>
+                    <div class="model-comparison-grid">
+                        <div class="model-card rapido-card">
+                            <div class="model-badge">Rapido Model</div>
+                            <h4>18% Take-Rate Commission</h4>
+                            <div class="metric-row"><span>Gross Earnings:</span> <strong>₹1,800.00</strong></div>
+                            <div class="metric-row negative"><span>Platform Fee (18%):</span> <strong>- ₹324.00</strong></div>
+                            <div class="metric-row negative"><span>Fuel & Deadhead Cost:</span> <strong>- ₹202.00</strong></div>
+                            <div class="divider"></div>
+                            <div class="metric-row net-row"><span>Net Daily Take-Home:</span> <strong class="text-amber">₹1,274.00</strong></div>
+                            <div class="model-footer text-rose">High Dry-Spell Churn Risk</div>
+                        </div>
+
+                        <div class="model-card yatri-card">
+                            <div class="model-badge success">Namma Yatri Model</div>
+                            <h4>Flat ₹30 Daily SaaS Subscription</h4>
+                            <div class="metric-row"><span>Gross Earnings:</span> <strong>₹1,800.00</strong></div>
+                            <div class="metric-row negative"><span>SaaS Daily Fee:</span> <strong>- ₹30.00</strong></div>
+                            <div class="metric-row negative"><span>Fuel & Deadhead Cost:</span> <strong>- ₹202.00</strong></div>
+                            <div class="divider"></div>
+                            <div class="metric-row net-row"><span>Net Daily Take-Home:</span> <strong class="text-emerald">₹1,568.00</strong></div>
+                            <div class="model-footer text-emerald">+23.1% Net Earning Uplift • 38% Churn Reduction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HIGH RISK CHURN DRIVER ROSTER -->
+            <div class="visual-row">
+                <div class="glass-card full-width">
+                    <div class="card-header">
+                        <h3>High-Risk Churn Driver Roster & Algorithmic Intervention Trigger</h3>
+                        <span class="header-info">Identified via 7-Day Rolling Acceptance & Earnings Trajectory</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="glass-table" id="churnRosterTable">
+                            <thead>
+                                <tr>
+                                    <th>Driver ID</th>
+                                    <th>Name</th>
+                                    <th>Tier</th>
+                                    <th>Vehicle</th>
+                                    <th>Avg Daily Hours</th>
+                                    <th>7D Earnings Drop %</th>
+                                    <th>Risk Bucket</th>
+                                    <th>Recommended Retention Action</th>
+                                    <th>Action Trigger</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div>PowerBI Executive Suite • Urban Mobility Liquidity Diagnostic Engine • Bengaluru, India</div>
+        <div>Built with HTML5, Vanilla CSS, JavaScript & Chart.js</div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

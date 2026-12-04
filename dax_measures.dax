@@ -1,0 +1,169 @@
+// ==============================================================================
+// HYPERLOCAL RIDE-HAILING LIQUIDITY & CHURN DIAGNOSTIC
+// Enterprise DAX Measure Suite (PowerBI Desktop / SSAS Tabular)
+// ==============================================================================
+
+// ------------------------------------------------------------------------------
+// CORE COUNT & BASE METRICS
+// ------------------------------------------------------------------------------
+
+Total Ride Searches = 
+CALCULATE(
+    COUNTROWS(fct_ride_requests),
+    KEEPFILTERS(fct_ride_requests[event_status] <> BLANK())
+)
+
+Completed Rides Count = 
+CALCULATE(
+    COUNTROWS(fct_ride_requests),
+    fct_ride_requests[event_status] = "COMPLETED"
+)
+
+Broadcasted Requests Count = 
+CALCULATE(
+    COUNTROWS(fct_ride_requests),
+    fct_ride_requests[event_status] IN {"BROADCASTED", "ACCEPTED", "CANCELLED_RIDER", "CANCELLED_DRIVER", "COMPLETED"}
+)
+
+Accepted Requests Count = 
+CALCULATE(
+    COUNTROWS(fct_ride_requests),
+    fct_ride_requests[event_status] IN {"ACCEPTED", "CANCELLED_RIDER", "CANCELLED_DRIVER", "COMPLETED"}
+)
+
+Unfulfilled Requests Count = 
+CALCULATE(
+    COUNTROWS(fct_ride_requests),
+    fct_ride_requests[event_status] IN {"SEARCHED", "QUOTE_VIEWED", "BROADCASTED", "CANCELLED_DRIVER", "CANCELLED_RIDER"}
+)
+
+
+// ------------------------------------------------------------------------------
+// MEASURE 1: Fulfillment Rate %
+// Formula: (Completed Rides / Total Searches) * 100
+// ------------------------------------------------------------------------------
+Fulfillment Rate % = 
+VAR _Searches = [Total Ride Searches]
+VAR _Completed = [Completed Rides Count]
+RETURN
+    DIVIDE(_Completed, _Searches, 0) * 100
+
+
+// ------------------------------------------------------------------------------
+// MEASURE 2: Rider Abandonment Rate %
+// Formula: (Unfulfilled Requests [Searched, Quote Viewed, Broadcast Timeout] / Total Searches) * 100
+// ------------------------------------------------------------------------------
+Rider Abandonment Rate % = 
+VAR _Searches = [Total Ride Searches]
+VAR _Abandoned = CALCULATE(
+    COUNTROWS(fct_ride_requests),
+    fct_ride_requests[event_status] IN {"SEARCHED", "QUOTE_VIEWED", "BROADCASTED"}
+)
+RETURN
+    DIVIDE(_Abandoned, _Searches, 0) * 100
+
+
+// ------------------------------------------------------------------------------
+// MEASURE 3: Gross Revenue Leakage (₹)
+// Formula: Sum of Estimated Fare for all unfulfilled or cancelled ride requests
+// ------------------------------------------------------------------------------
+Gross Revenue Leakage (₹) = 
+CALCULATE(
+    SUM(fct_ride_requests[estimated_fare]),
+    fct_ride_requests[event_status] IN {"SEARCHED", "QUOTE_VIEWED", "BROADCASTED", "CANCELLED_DRIVER", "CANCELLED_RIDER"}
+)
+
+
+// ------------------------------------------------------------------------------
+// MEASURE 4: Driver Hourly Productivity (₹ per Online Hour)
+// Formula: Total Net Earnings / Total Hours Online across drivers in context
+// ------------------------------------------------------------------------------
+Driver Net Earnings (₹) = 
+SUM(fct_driver_daily_logs[net_earnings])
+
+Driver Online Hours = 
+SUM(fct_driver_daily_logs[hours_online])
+
+Driver Hourly Productivity (₹ per Online Hour) = 
+VAR _NetEarnings = [Driver Net Earnings (₹)]
+VAR _HoursOnline = [Driver Online Hours]
+RETURN
+    DIVIDE(_NetEarnings, _HoursOnline, 0)
+
+
+// ------------------------------------------------------------------------------
+// MEASURE 5: Rolling 7-day Active Driver Retention %
+// Formula: (Drivers active in past 7 days / Active Drivers 7 days ago) * 100
+// ------------------------------------------------------------------------------
+Active Drivers Current 7D = 
+CALCULATE(
+    DISTINCTCOUNT(fct_driver_daily_logs[driver_id]),
+    fct_driver_daily_logs[hours_online] > 0,
+    DATESINPERIOD(dim_date[date], MAX(dim_date[date]), -7, DAY)
+)
+
+Active Drivers Prior 7D = 
+CALCULATE(
+    DISTINCTCOUNT(fct_driver_daily_logs[driver_id]),
+    fct_driver_daily_logs[hours_online] > 0,
+    DATESINPERIOD(dim_date[date], MAX(dim_date[date]) - 7, -7, DAY)
+)
+
+Rolling 7-day Active Driver Retention % = 
+VAR _Current7D = [Active Drivers Current 7D]
+VAR _Prior7D = [Active Drivers Prior 7D]
+RETURN
+    DIVIDE(_Current7D, _Prior7D, 0) * 100
+
+
+// ------------------------------------------------------------------------------
+// MEASURE 6: Dynamic Surge Elasticity Index
+// Formula: % Change in Demand Conversion vs % Change in Surge Multiplier
+// Measures price sensitivity: Elasticity < -1.0 indicates high rider dropoff on surge
+// ------------------------------------------------------------------------------
+Average Surge Multiplier = 
+AVERAGE(fct_ride_requests[surge_multiplier])
+
+Base Match Rate % = 
+CALCULATE(
+    [Fulfillment Rate %],
+    fct_ride_requests[surge_multiplier] <= 1.2
+)
+
+Surge Match Rate % = 
+CALCULATE(
+    [Fulfillment Rate %],
+    fct_ride_requests[surge_multiplier] > 1.2
+)
+
+Dynamic Surge Elasticity Index = 
+VAR _BaseMatch = [Base Match Rate %]
+VAR _SurgeMatch = [Surge Match Rate %]
+VAR _PctChangeMatch = DIVIDE(_SurgeMatch - _BaseMatch, _BaseMatch, 0)
+VAR _AvgSurgeMultiplier = [Average Surge Multiplier]
+VAR _PctChangeSurge = DIVIDE(_AvgSurgeMultiplier - 1.0, 1.0, 0)
+RETURN
+    DIVIDE(_PctChangeMatch, _PctChangeSurge, 0)
+
+
+// ------------------------------------------------------------------------------
+// ADDITIONAL COMPLEMENTARY DAX MEASURES FOR EXECUTIVE DASHBOARD
+// ------------------------------------------------------------------------------
+
+Avg Driver Idle Deadhead Min = 
+AVERAGE(fct_driver_daily_logs[fuel_deadhead_cost]) / 10.0 // Scaled index
+
+Driver Cancellation Rate % = 
+VAR _Accepted = [Accepted Requests Count]
+VAR _DriverCancels = CALCULATE(
+    COUNTROWS(fct_ride_requests),
+    fct_ride_requests[event_status] = "CANCELLED_DRIVER"
+)
+RETURN
+    DIVIDE(_DriverCancels, _Accepted, 0) * 100
+
+High Risk Churn Driver Count = 
+CALCULATE(
+    DISTINCTCOUNT(dim_drivers[driver_id]),
+    dim_drivers[status] = "Churned"
+)

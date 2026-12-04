@@ -1,0 +1,1069 @@
+{
+  "kpis": {
+    "fulfillment_rate": 44.77,
+    "abandonment_rate": 55.23,
+    "gross_revenue_leakage": 35689706.07,
+    "hourly_productivity": 26.9,
+    "active_drivers": 2206,
+    "churned_drivers": 294,
+    "total_searches": 183812,
+    "completed_rides": 82294
+  },
+  "hourly_trend": [
+    {
+      "hour": "00:00",
+      "searches": 1812,
+      "completed": 934,
+      "fulfillment_rate": 51.55,
+      "avg_surge": 1.19
+    },
+    {
+      "hour": "01:00",
+      "searches": 1812,
+      "completed": 960,
+      "fulfillment_rate": 52.98,
+      "avg_surge": 1.2
+    },
+    {
+      "hour": "02:00",
+      "searches": 1812,
+      "completed": 943,
+      "fulfillment_rate": 52.04,
+      "avg_surge": 1.19
+    },
+    {
+      "hour": "03:00",
+      "searches": 1812,
+      "completed": 910,
+      "fulfillment_rate": 50.22,
+      "avg_surge": 1.19
+    },
+    {
+      "hour": "04:00",
+      "searches": 1812,
+      "completed": 905,
+      "fulfillment_rate": 49.94,
+      "avg_surge": 1.19
+    },
+    {
+      "hour": "05:00",
+      "searches": 1812,
+      "completed": 901,
+      "fulfillment_rate": 49.72,
+      "avg_surge": 1.19
+    },
+    {
+      "hour": "06:00",
+      "searches": 1812,
+      "completed": 930,
+      "fulfillment_rate": 51.32,
+      "avg_surge": 1.2
+    },
+    {
+      "hour": "07:00",
+      "searches": 1812,
+      "completed": 892,
+      "fulfillment_rate": 49.23,
+      "avg_surge": 1.19
+    },
+    {
+      "hour": "08:00",
+      "searches": 15688,
+      "completed": 5187,
+      "fulfillment_rate": 33.06,
+      "avg_surge": 2.24
+    },
+    {
+      "hour": "09:00",
+      "searches": 15688,
+      "completed": 5240,
+      "fulfillment_rate": 33.4,
+      "avg_surge": 2.22
+    },
+    {
+      "hour": "10:00",
+      "searches": 15688,
+      "completed": 5173,
+      "fulfillment_rate": 32.97,
+      "avg_surge": 2.24
+    },
+    {
+      "hour": "11:00",
+      "searches": 15688,
+      "completed": 5128,
+      "fulfillment_rate": 32.69,
+      "avg_surge": 2.23
+    },
+    {
+      "hour": "12:00",
+      "searches": 6804,
+      "completed": 3521,
+      "fulfillment_rate": 51.75,
+      "avg_surge": 1.2
+    },
+    {
+      "hour": "13:00",
+      "searches": 6804,
+      "completed": 3475,
+      "fulfillment_rate": 51.07,
+      "avg_surge": 1.2
+    },
+    {
+      "hour": "14:00",
+      "searches": 6804,
+      "completed": 3482,
+      "fulfillment_rate": 51.18,
+      "avg_surge": 1.2
+    },
+    {
+      "hour": "15:00",
+      "searches": 6804,
+      "completed": 3477,
+      "fulfillment_rate": 51.1,
+      "avg_surge": 1.2
+    },
+    {
+      "hour": "16:00",
+      "searches": 6804,
+      "completed": 3438,
+      "fulfillment_rate": 50.53,
+      "avg_surge": 1.2
+    },
+    {
+      "hour": "17:00",
+      "searches": 14056,
+      "completed": 7108,
+      "fulfillment_rate": 50.57,
+      "avg_surge": 1.73
+    },
+    {
+      "hour": "18:00",
+      "searches": 14056,
+      "completed": 6969,
+      "fulfillment_rate": 49.58,
+      "avg_surge": 1.73
+    },
+    {
+      "hour": "19:00",
+      "searches": 14056,
+      "completed": 7159,
+      "fulfillment_rate": 50.93,
+      "avg_surge": 1.73
+    },
+    {
+      "hour": "20:00",
+      "searches": 14056,
+      "completed": 7082,
+      "fulfillment_rate": 50.38,
+      "avg_surge": 1.73
+    },
+    {
+      "hour": "21:00",
+      "searches": 5440,
+      "completed": 2806,
+      "fulfillment_rate": 51.58,
+      "avg_surge": 1.2
+    },
+    {
+      "hour": "22:00",
+      "searches": 5440,
+      "completed": 2801,
+      "fulfillment_rate": 51.49,
+      "avg_surge": 1.2
+    },
+    {
+      "hour": "23:00",
+      "searches": 5440,
+      "completed": 2873,
+      "fulfillment_rate": 52.81,
+      "avg_surge": 1.2
+    }
+  ],
+  "hexagons": [
+    {
+      "h3_hex_id": "88618923ce2e6",
+      "locality_name": "Whitefield ITPL - Hex 1",
+      "zone_type": "Tech Park",
+      "latitude": 12.97475,
+      "longitude": 77.742,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6282,
+      "completed_rides": 2499,
+      "match_rate": 39.78,
+      "demand_supply_ratio": 1.93,
+      "avg_surge": 1.92,
+      "revenue_leakage": 1417523.89
+    },
+    {
+      "h3_hex_id": "886189234b295",
+      "locality_name": "Electronic City Phase 1 - Hex 3",
+      "zone_type": "Tech Park",
+      "latitude": 12.84326,
+      "longitude": 77.66103,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6128,
+      "completed_rides": 2454,
+      "match_rate": 40.05,
+      "demand_supply_ratio": 1.92,
+      "avg_surge": 1.92,
+      "revenue_leakage": 1394656.89
+    },
+    {
+      "h3_hex_id": "88618923a9268",
+      "locality_name": "Koramangala 5th Block - Hex 1",
+      "zone_type": "Tech Park & Commercial",
+      "latitude": 12.93743,
+      "longitude": 77.6169,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6197,
+      "completed_rides": 2508,
+      "match_rate": 40.47,
+      "demand_supply_ratio": 1.91,
+      "avg_surge": 1.92,
+      "revenue_leakage": 1385944.27
+    },
+    {
+      "h3_hex_id": "88618923ce2f1",
+      "locality_name": "Whitefield ITPL - Hex 2",
+      "zone_type": "Tech Park",
+      "latitude": 12.97469,
+      "longitude": 77.75307,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6247,
+      "completed_rides": 2545,
+      "match_rate": 40.74,
+      "demand_supply_ratio": 1.9,
+      "avg_surge": 1.91,
+      "revenue_leakage": 1384011.49
+    },
+    {
+      "h3_hex_id": "8861892352297",
+      "locality_name": "Electronic City Phase 1 - Hex 1",
+      "zone_type": "Tech Park",
+      "latitude": 12.85011,
+      "longitude": 77.66388,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6195,
+      "completed_rides": 2503,
+      "match_rate": 40.4,
+      "demand_supply_ratio": 1.9,
+      "avg_surge": 1.93,
+      "revenue_leakage": 1405867.55
+    },
+    {
+      "h3_hex_id": "88618923a326c",
+      "locality_name": "Koramangala 5th Block - Hex 2",
+      "zone_type": "Tech Park & Commercial",
+      "latitude": 12.9316,
+      "longitude": 77.62007,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6300,
+      "completed_rides": 2541,
+      "match_rate": 40.33,
+      "demand_supply_ratio": 1.89,
+      "avg_surge": 1.92,
+      "revenue_leakage": 1422325.05
+    },
+    {
+      "h3_hex_id": "886189234d29b",
+      "locality_name": "Electronic City Phase 1 - Hex 2",
+      "zone_type": "Tech Park",
+      "latitude": 12.84578,
+      "longitude": 77.66777,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6267,
+      "completed_rides": 2557,
+      "match_rate": 40.8,
+      "demand_supply_ratio": 1.89,
+      "avg_surge": 1.92,
+      "revenue_leakage": 1409006.17
+    },
+    {
+      "h3_hex_id": "886189238c2a8",
+      "locality_name": "Sarjapur Road Wipro Gate - Hex 2",
+      "zone_type": "Tech Park & Residential",
+      "latitude": 12.90822,
+      "longitude": 77.68035,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6286,
+      "completed_rides": 2559,
+      "match_rate": 40.71,
+      "demand_supply_ratio": 1.89,
+      "avg_surge": 1.91,
+      "revenue_leakage": 1354516.63
+    },
+    {
+      "h3_hex_id": "886189239e2a1",
+      "locality_name": "Bellandur ORR - Hex 2",
+      "zone_type": "Tech Park",
+      "latitude": 12.92665,
+      "longitude": 77.67358,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6205,
+      "completed_rides": 2499,
+      "match_rate": 40.27,
+      "demand_supply_ratio": 1.88,
+      "avg_surge": 1.91,
+      "revenue_leakage": 1370296.94
+    },
+    {
+      "h3_hex_id": "886189239b2a9",
+      "locality_name": "Bellandur ORR - Hex 3",
+      "zone_type": "Tech Park",
+      "latitude": 12.9234,
+      "longitude": 77.68119,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6157,
+      "completed_rides": 2561,
+      "match_rate": 41.59,
+      "demand_supply_ratio": 1.88,
+      "avg_surge": 1.91,
+      "revenue_leakage": 1356739.9
+    },
+    {
+      "h3_hex_id": "88618923aa2b9",
+      "locality_name": "Kadubeesanahalli / Embassy TechVillage - Hex 2",
+      "zone_type": "Tech Park",
+      "latitude": 12.9389,
+      "longitude": 77.69702,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6265,
+      "completed_rides": 2544,
+      "match_rate": 40.61,
+      "demand_supply_ratio": 1.88,
+      "avg_surge": 1.92,
+      "revenue_leakage": 1419020.42
+    },
+    {
+      "h3_hex_id": "88618923902aa",
+      "locality_name": "Sarjapur Road Wipro Gate - Hex 1",
+      "zone_type": "Tech Park & Residential",
+      "latitude": 12.91247,
+      "longitude": 77.68284,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6182,
+      "completed_rides": 2538,
+      "match_rate": 41.05,
+      "demand_supply_ratio": 1.88,
+      "avg_surge": 1.91,
+      "revenue_leakage": 1359708.43
+    },
+    {
+      "h3_hex_id": "886189238a2b3",
+      "locality_name": "Sarjapur Road Wipro Gate - Hex 3",
+      "zone_type": "Tech Park & Residential",
+      "latitude": 12.90657,
+      "longitude": 77.69199,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6220,
+      "completed_rides": 2514,
+      "match_rate": 40.42,
+      "demand_supply_ratio": 1.88,
+      "avg_surge": 1.89,
+      "revenue_leakage": 1383254.04
+    },
+    {
+      "h3_hex_id": "88618923aa273",
+      "locality_name": "Koramangala 5th Block - Hex 3",
+      "zone_type": "Tech Park & Commercial",
+      "latitude": 12.93898,
+      "longitude": 77.62733,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6252,
+      "completed_rides": 2558,
+      "match_rate": 40.91,
+      "demand_supply_ratio": 1.87,
+      "avg_surge": 1.9,
+      "revenue_leakage": 1385583.52
+    },
+    {
+      "h3_hex_id": "88618923a62a2",
+      "locality_name": "Bellandur ORR - Hex 1",
+      "zone_type": "Tech Park",
+      "latitude": 12.93417,
+      "longitude": 77.67449,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6400,
+      "completed_rides": 2674,
+      "match_rate": 41.78,
+      "demand_supply_ratio": 1.86,
+      "avg_surge": 1.91,
+      "revenue_leakage": 1398466.34
+    },
+    {
+      "h3_hex_id": "88618923a02b3",
+      "locality_name": "Kadubeesanahalli / Embassy TechVillage - Hex 1",
+      "zone_type": "Tech Park",
+      "latitude": 12.92892,
+      "longitude": 77.69148,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6191,
+      "completed_rides": 2570,
+      "match_rate": 41.51,
+      "demand_supply_ratio": 1.86,
+      "avg_surge": 1.91,
+      "revenue_leakage": 1350787.63
+    },
+    {
+      "h3_hex_id": "88618923a42b9",
+      "locality_name": "Kadubeesanahalli / Embassy TechVillage - Hex 3",
+      "zone_type": "Tech Park",
+      "latitude": 12.93203,
+      "longitude": 77.69773,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6317,
+      "completed_rides": 2614,
+      "match_rate": 41.38,
+      "demand_supply_ratio": 1.85,
+      "avg_surge": 1.91,
+      "revenue_leakage": 1370889.74
+    },
+    {
+      "h3_hex_id": "88618923c72e8",
+      "locality_name": "Whitefield ITPL - Hex 3",
+      "zone_type": "Tech Park",
+      "latitude": 12.96724,
+      "longitude": 77.74439,
+      "is_tech_hub": true,
+      "is_dry_zone": false,
+      "total_demand": 6195,
+      "completed_rides": 2553,
+      "match_rate": 41.21,
+      "demand_supply_ratio": 1.85,
+      "avg_surge": 1.92,
+      "revenue_leakage": 1398028.84
+    },
+    {
+      "h3_hex_id": "886189238927e",
+      "locality_name": "HSR Layout Sector 1 - Hex 2",
+      "zone_type": "Residential & Startups",
+      "latitude": 12.90558,
+      "longitude": 77.63815,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4180,
+      "completed_rides": 2037,
+      "match_rate": 48.73,
+      "demand_supply_ratio": 1.52,
+      "avg_surge": 1.39,
+      "revenue_leakage": 555405.38
+    },
+    {
+      "h3_hex_id": "8861892397281",
+      "locality_name": "HSR Layout Sector 1 - Hex 1",
+      "zone_type": "Residential & Startups",
+      "latitude": 12.91942,
+      "longitude": 77.64199,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4308,
+      "completed_rides": 2226,
+      "match_rate": 51.67,
+      "demand_supply_ratio": 1.51,
+      "avg_surge": 1.4,
+      "revenue_leakage": 535205.5
+    },
+    {
+      "h3_hex_id": "88618923d8282",
+      "locality_name": "Indiranagar 100ft Road - Hex 2",
+      "zone_type": "Commercial & Nightlife",
+      "latitude": 12.98419,
+      "longitude": 77.64204,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4174,
+      "completed_rides": 2091,
+      "match_rate": 50.1,
+      "demand_supply_ratio": 1.51,
+      "avg_surge": 1.39,
+      "revenue_leakage": 525729.64
+    },
+    {
+      "h3_hex_id": "8861892311305",
+      "locality_name": "Attibele Industrial Zone - Hex 1",
+      "zone_type": "Low Demand Suburban",
+      "latitude": 12.78593,
+      "longitude": 77.77344,
+      "is_tech_hub": false,
+      "is_dry_zone": true,
+      "total_demand": 4247,
+      "completed_rides": 2166,
+      "match_rate": 51.0,
+      "demand_supply_ratio": 1.5,
+      "avg_surge": 1.4,
+      "revenue_leakage": 511754.19
+    },
+    {
+      "h3_hex_id": "8861892408251",
+      "locality_name": "Hebbal Outer Ring - Hex 2",
+      "zone_type": "Transit Corridor",
+      "latitude": 13.03285,
+      "longitude": 77.59328,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4165,
+      "completed_rides": 2090,
+      "match_rate": 50.18,
+      "demand_supply_ratio": 1.5,
+      "avg_surge": 1.4,
+      "revenue_leakage": 520808.03
+    },
+    {
+      "h3_hex_id": "886189240725c",
+      "locality_name": "Hebbal Outer Ring - Hex 3",
+      "zone_type": "Transit Corridor",
+      "latitude": 13.03118,
+      "longitude": 77.60409,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4148,
+      "completed_rides": 2128,
+      "match_rate": 51.3,
+      "demand_supply_ratio": 1.5,
+      "avg_surge": 1.39,
+      "revenue_leakage": 504543.33
+    },
+    {
+      "h3_hex_id": "88618923d7282",
+      "locality_name": "Indiranagar 100ft Road - Hex 1",
+      "zone_type": "Commercial & Nightlife",
+      "latitude": 12.98367,
+      "longitude": 77.6427,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4190,
+      "completed_rides": 2137,
+      "match_rate": 51.0,
+      "demand_supply_ratio": 1.49,
+      "avg_surge": 1.38,
+      "revenue_leakage": 508056.22
+    },
+    {
+      "h3_hex_id": "88618923d5279",
+      "locality_name": "Indiranagar 100ft Road - Hex 3",
+      "zone_type": "Commercial & Nightlife",
+      "latitude": 12.98167,
+      "longitude": 77.63353,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4262,
+      "completed_rides": 2198,
+      "match_rate": 51.57,
+      "demand_supply_ratio": 1.49,
+      "avg_surge": 1.39,
+      "revenue_leakage": 514746.16
+    },
+    {
+      "h3_hex_id": "88618923ba2b6",
+      "locality_name": "Marathahalli Multiplex - Hex 1",
+      "zone_type": "Transit Hub",
+      "latitude": 12.95485,
+      "longitude": 77.69403,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4252,
+      "completed_rides": 2189,
+      "match_rate": 51.48,
+      "demand_supply_ratio": 1.49,
+      "avg_surge": 1.4,
+      "revenue_leakage": 520547.43
+    },
+    {
+      "h3_hex_id": "88618923ae2ec",
+      "locality_name": "Varthur outskirts - Hex 1",
+      "zone_type": "Low Demand Suburban",
+      "latitude": 12.94297,
+      "longitude": 77.74875,
+      "is_tech_hub": false,
+      "is_dry_zone": true,
+      "total_demand": 4219,
+      "completed_rides": 2136,
+      "match_rate": 50.63,
+      "demand_supply_ratio": 1.49,
+      "avg_surge": 1.4,
+      "revenue_leakage": 512141.01
+    },
+    {
+      "h3_hex_id": "88618923a72ee",
+      "locality_name": "Varthur outskirts - Hex 2",
+      "zone_type": "Low Demand Suburban",
+      "latitude": 12.93534,
+      "longitude": 77.75067,
+      "is_tech_hub": false,
+      "is_dry_zone": true,
+      "total_demand": 4180,
+      "completed_rides": 2104,
+      "match_rate": 50.33,
+      "demand_supply_ratio": 1.49,
+      "avg_surge": 1.39,
+      "revenue_leakage": 515677.71
+    },
+    {
+      "h3_hex_id": "886189230b306",
+      "locality_name": "Attibele Industrial Zone - Hex 2",
+      "zone_type": "Low Demand Suburban",
+      "latitude": 12.77901,
+      "longitude": 77.77415,
+      "is_tech_hub": false,
+      "is_dry_zone": true,
+      "total_demand": 4181,
+      "completed_rides": 2158,
+      "match_rate": 51.61,
+      "demand_supply_ratio": 1.49,
+      "avg_surge": 1.4,
+      "revenue_leakage": 519495.07
+    },
+    {
+      "h3_hex_id": "886189230f307",
+      "locality_name": "Attibele Industrial Zone - Hex 3",
+      "zone_type": "Low Demand Suburban",
+      "latitude": 12.78359,
+      "longitude": 77.77562,
+      "is_tech_hub": false,
+      "is_dry_zone": true,
+      "total_demand": 4125,
+      "completed_rides": 2110,
+      "match_rate": 51.15,
+      "demand_supply_ratio": 1.49,
+      "avg_surge": 1.38,
+      "revenue_leakage": 486428.11
+    },
+    {
+      "h3_hex_id": "886189240724d",
+      "locality_name": "Hebbal Outer Ring - Hex 1",
+      "zone_type": "Transit Corridor",
+      "latitude": 13.03146,
+      "longitude": 77.58951,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4233,
+      "completed_rides": 2159,
+      "match_rate": 51.0,
+      "demand_supply_ratio": 1.49,
+      "avg_surge": 1.4,
+      "revenue_leakage": 508531.67
+    },
+    {
+      "h3_hex_id": "8861892395286",
+      "locality_name": "HSR Layout Sector 1 - Hex 3",
+      "zone_type": "Residential & Startups",
+      "latitude": 12.91766,
+      "longitude": 77.64626,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4237,
+      "completed_rides": 2216,
+      "match_rate": 52.3,
+      "demand_supply_ratio": 1.48,
+      "avg_surge": 1.4,
+      "revenue_leakage": 505162.6
+    },
+    {
+      "h3_hex_id": "88618923b82b5",
+      "locality_name": "Marathahalli Multiplex - Hex 2",
+      "zone_type": "Transit Hub",
+      "latitude": 12.95248,
+      "longitude": 77.69312,
+      "is_tech_hub": false,
+      "is_dry_zone": false,
+      "total_demand": 4257,
+      "completed_rides": 2172,
+      "match_rate": 51.02,
+      "demand_supply_ratio": 1.48,
+      "avg_surge": 1.4,
+      "revenue_leakage": 519315.83
+    },
+    {
+      "h3_hex_id": "88618923a72e9",
+      "locality_name": "Varthur outskirts - Hex 3",
+      "zone_type": "Low Demand Suburban",
+      "latitude": 12.93521,
+      "longitude": 77.74507,
+      "is_tech_hub": false,
+      "is_dry_zone": true,
+      "total_demand": 4168,
+      "completed_rides": 2186,
+      "match_rate": 52.45,
+      "demand_supply_ratio": 1.45,
+      "avg_surge": 1.39,
+      "revenue_leakage": 483625.48
+    }
+  ],
+  "funnel": {
+    "All": [
+      {
+        "stage": "1. SEARCHED",
+        "count": 183812,
+        "pct": 100.0
+      },
+      {
+        "stage": "2. QUOTE_VIEWED",
+        "count": 174782,
+        "pct": 95.1
+      },
+      {
+        "stage": "3. BROADCASTED",
+        "count": 146587,
+        "pct": 79.7
+      },
+      {
+        "stage": "4. ACCEPTED",
+        "count": 107537,
+        "pct": 58.5
+      },
+      {
+        "stage": "5. COMPLETED",
+        "count": 82294,
+        "pct": 44.8
+      }
+    ],
+    "Auto": [
+      {
+        "stage": "1. SEARCHED",
+        "count": 49709,
+        "pct": 100.0
+      },
+      {
+        "stage": "2. QUOTE_VIEWED",
+        "count": 49709,
+        "pct": 100.0
+      },
+      {
+        "stage": "3. BROADCASTED",
+        "count": 49709,
+        "pct": 100.0
+      },
+      {
+        "stage": "4. ACCEPTED",
+        "count": 49709,
+        "pct": 100.0
+      },
+      {
+        "stage": "5. COMPLETED",
+        "count": 37992,
+        "pct": 76.4
+      }
+    ],
+    "Bike": [
+      {
+        "stage": "1. SEARCHED",
+        "count": 37379,
+        "pct": 100.0
+      },
+      {
+        "stage": "2. QUOTE_VIEWED",
+        "count": 37379,
+        "pct": 100.0
+      },
+      {
+        "stage": "3. BROADCASTED",
+        "count": 37379,
+        "pct": 100.0
+      },
+      {
+        "stage": "4. ACCEPTED",
+        "count": 37379,
+        "pct": 100.0
+      },
+      {
+        "stage": "5. COMPLETED",
+        "count": 28599,
+        "pct": 76.5
+      }
+    ],
+    "Cab": [
+      {
+        "stage": "1. SEARCHED",
+        "count": 20449,
+        "pct": 100.0
+      },
+      {
+        "stage": "2. QUOTE_VIEWED",
+        "count": 20449,
+        "pct": 100.0
+      },
+      {
+        "stage": "3. BROADCASTED",
+        "count": 20449,
+        "pct": 100.0
+      },
+      {
+        "stage": "4. ACCEPTED",
+        "count": 20449,
+        "pct": 100.0
+      },
+      {
+        "stage": "5. COMPLETED",
+        "count": 15703,
+        "pct": 76.8
+      }
+    ]
+  },
+  "cancel_reasons": [
+    {
+      "reason": "SHORT_TRIP_PAYOFF",
+      "count": 11750,
+      "pct": 46.5
+    },
+    {
+      "reason": "LONG_WAIT_TIME",
+      "count": 6414,
+      "pct": 25.4
+    },
+    {
+      "reason": "DRY_ZONE_DROP",
+      "count": 3637,
+      "pct": 14.4
+    },
+    {
+      "reason": "DRIVER_LONG_ETA",
+      "count": 3442,
+      "pct": 13.6
+    }
+  ],
+  "surge_elasticity": [
+    {
+      "surge_range": "1.0x - 1.2x",
+      "mid_surge": 1.1,
+      "abandonment_rate": 24.8,
+      "sample_size": 62534
+    },
+    {
+      "surge_range": "1.2x - 1.5x",
+      "mid_surge": 1.35,
+      "abandonment_rate": 24.8,
+      "sample_size": 12176
+    },
+    {
+      "surge_range": "1.5x - 1.8x",
+      "mid_surge": 1.65,
+      "abandonment_rate": 35.8,
+      "sample_size": 26732
+    },
+    {
+      "surge_range": "1.8x - 2.2x",
+      "mid_surge": 2.0,
+      "abandonment_rate": 46.5,
+      "sample_size": 38229
+    },
+    {
+      "surge_range": "2.2x - 2.6x",
+      "mid_surge": 2.4,
+      "abandonment_rate": 69.7,
+      "sample_size": 22554
+    },
+    {
+      "surge_range": "2.6x - 3.0x",
+      "mid_surge": 2.8,
+      "abandonment_rate": 67.8,
+      "sample_size": 14232
+    },
+    {
+      "surge_range": "3.0x - 3.5x",
+      "mid_surge": 3.25,
+      "abandonment_rate": 68.0,
+      "sample_size": 7355
+    }
+  ],
+  "earnings_distribution": [
+    {
+      "bucket": "< \u20b9100/hr",
+      "active_drivers": 2206,
+      "churned_drivers": 294,
+      "total": 2500
+    },
+    {
+      "bucket": "\u20b9100 - \u20b9150/hr",
+      "active_drivers": 0,
+      "churned_drivers": 0,
+      "total": 0
+    },
+    {
+      "bucket": "\u20b9150 - \u20b9200/hr",
+      "active_drivers": 0,
+      "churned_drivers": 0,
+      "total": 0
+    },
+    {
+      "bucket": "\u20b9200 - \u20b9250/hr",
+      "active_drivers": 0,
+      "churned_drivers": 0,
+      "total": 0
+    },
+    {
+      "bucket": "> \u20b9250/hr",
+      "active_drivers": 0,
+      "churned_drivers": 0,
+      "total": 0
+    }
+  ],
+  "high_risk_roster": [
+    {
+      "driver_id": "DRV_00005",
+      "name": "Syed Joshi",
+      "vehicle_type": "Bike",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.6,
+      "earnings_7d_drop_pct": -30.5,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00026",
+      "name": "Ramesh Reddy",
+      "vehicle_type": "Cab",
+      "platform_tier": "Bronze",
+      "avg_daily_hours": 7.7,
+      "earnings_7d_drop_pct": -41.0,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00027",
+      "name": "Manjunath Kumar",
+      "vehicle_type": "Cab",
+      "platform_tier": "Bronze",
+      "avg_daily_hours": 8.5,
+      "earnings_7d_drop_pct": -37.8,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00045",
+      "name": "Suresh Sharma",
+      "vehicle_type": "Cab",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.7,
+      "earnings_7d_drop_pct": -44.3,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00047",
+      "name": "Pradeep Reddy",
+      "vehicle_type": "Bike",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.3,
+      "earnings_7d_drop_pct": -30.4,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00048",
+      "name": "Manjunath Khan",
+      "vehicle_type": "Bike",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 9.0,
+      "earnings_7d_drop_pct": -29.5,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00067",
+      "name": "Raghu Hegde",
+      "vehicle_type": "Auto",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.5,
+      "earnings_7d_drop_pct": -36.0,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9150 H3 Relocation Bounty"
+    },
+    {
+      "driver_id": "DRV_00068",
+      "name": "Manjunath Rao",
+      "vehicle_type": "Cab",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.6,
+      "earnings_7d_drop_pct": -41.7,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00082",
+      "name": "Raghu Sharma",
+      "vehicle_type": "Bike",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.0,
+      "earnings_7d_drop_pct": -44.2,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00089",
+      "name": "Anil Singh",
+      "vehicle_type": "Bike",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.7,
+      "earnings_7d_drop_pct": -43.7,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00117",
+      "name": "Naveen Rao",
+      "vehicle_type": "Bike",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 8.1,
+      "earnings_7d_drop_pct": -29.4,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00127",
+      "name": "Imran Sastry",
+      "vehicle_type": "Cab",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.9,
+      "earnings_7d_drop_pct": -49.7,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00135",
+      "name": "Syed Roy",
+      "vehicle_type": "Auto",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.8,
+      "earnings_7d_drop_pct": -50.4,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9150 H3 Relocation Bounty"
+    },
+    {
+      "driver_id": "DRV_00138",
+      "name": "Venkatesh Prakash",
+      "vehicle_type": "Bike",
+      "platform_tier": "Silver",
+      "avg_daily_hours": 7.9,
+      "earnings_7d_drop_pct": -41.8,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    },
+    {
+      "driver_id": "DRV_00140",
+      "name": "Naveen Swamy",
+      "vehicle_type": "Bike",
+      "platform_tier": "Bronze",
+      "avg_daily_hours": 7.5,
+      "earnings_7d_drop_pct": -44.5,
+      "risk_bucket": "HIGH_CHURN_RISK",
+      "recommended_action": "\u20b9200 Dry Zone Subsidy"
+    }
+  ]
+}
