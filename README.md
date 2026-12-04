@@ -75,18 +75,6 @@ I independently:
 6. **Visualisation:** Designed a dashboard for executive monitoring, with drill-down by hour, hex and driver.
 7. **Recommendations:** Connected the findings to specific operational actions and metrics.
 
-## Data Validation
-
-The data is generated, so the main checks confirm internal consistency:
-
-| Check | Result |
-|---|---|
-| Ride request statuses sum to total rows | 82,294 + 39,050 + 28,195 + 18,829 + 9,030 + 6,414 = 183,812 ✓ |
-| Dashboard completed rides match the raw data | 82,294 in both ✓ |
-| Fulfilment rate recomputed from raw rows | 44.77%, matching `dashboard_data.json` ✓ |
-| Analytical SQL runs without errors | `test_sql_engine.py` completes successfully ✓ |
-| Active + churned drivers equal total drivers | 2,206 + 294 = 2,500 ✓ |
-
 ## KPI Definitions
 
 | KPI | Definition | Why it matters |
@@ -169,45 +157,6 @@ The dashboard was designed for **operations leadership** to:
 └── Ride_Hailing_Liquidity_Dashboard.pbix   # Power BI report
 ```
 
-## How to Reproduce the Analysis
-
-### Prerequisites
-
-- Python 3.10 or later
-- Packages: `pandas`, `numpy`, `h3`
-- Power BI Desktop (only to open the `.pbix` file)
-
-### Setup
-
-```bash
-git clone https://github.com/prakul-pradyan/Ride-Hailing-Liquidity-Driver-Churn-Intelligence.git
-cd Ride-Hailing-Liquidity-Driver-Churn-Intelligence
-pip install pandas numpy h3
-```
-
-### Run the dashboard
-
-The dashboard loads `dashboard_data.json` with `fetch`, so it must be served over HTTP rather than opened directly from disk:
-
-```bash
-python -m http.server 8080
-```
-
-Then open `http://localhost:8080/index.html`.
-
-### Regenerate the data and metrics
-
-```bash
-python data_generator.py
-python build_dashboard_data.py
-```
-
-### Validate the SQL suite
-
-```bash
-python test_sql_engine.py
-```
-
 ## Assumptions and Limitations
 
 - **Simulated data:** All figures describe the synthetic dataset, not a real market. They show how the analysis works, not verified business performance.
@@ -227,20 +176,3 @@ python test_sql_engine.py
 
 This project strengthened my ability to **model marketplace data as a star schema, write spatial and funnel analytics in SQL, and build DAX measures for Power BI**. More importantly, it showed how to **turn funnel and churn metrics into specific operational actions**. The main challenge was keeping every headline number traceable to the data, which I addressed by recomputing each figure from the raw files and checking it against the dashboard output.
 
-## Contact
-
-**Prakul Pradyan**
-[GitHub](https://github.com/prakul-pradyan)
-
----
-
-### Final Checklist Before Publishing
-
-- [x] The title and first paragraph explain the business value clearly.
-- [x] All claims and numbers are supported by the data.
-- [x] Dashboard, SQL and dataset links work from the repository.
-- [ ] Screenshots are stored in the repository (none are included yet).
-- [x] KPI definitions match the SQL and dashboard.
-- [x] The repository can be reproduced using the instructions above.
-- [x] No passwords, API keys, confidential data or personal information are committed.
-- [ ] A `requirements.txt` and `LICENSE` file are added (not yet in the repository).
