@@ -15,50 +15,28 @@
     <!-- HEADER BAR -->
     <header class="app-header">
         <div class="brand">
-            <div class="logo-icon">⚡</div>
+            <div class="logo-icon">RL</div>
             <div>
-                <h1>Hyperlocal Urban Mobility Diagnostic Engine</h1>
-                <p class="subtitle">PowerBI Executive BI Suite • Bengaluru Corridors (H3 Res 8)</p>
+                <h1>Ride-Hailing Liquidity &amp; Churn Diagnostic</h1>
+                <p class="subtitle">Bengaluru tech corridors · 1–30 Aug 2026 · H3 resolution 8</p>
             </div>
         </div>
 
         <div class="header-controls">
-            <div class="live-badge">
-                <span class="pulse-dot"></span> LIVE EVENT STREAM (183.8k Requests)
-            </div>
-            
-            <div class="filter-group">
-                <label>Corridor:</label>
-                <select id="corridorFilter" class="glass-select">
-                    <option value="ALL">All Tech Corridors</option>
-                    <option value="Whitefield">Whitefield ITPL</option>
-                    <option value="Bellandur">Bellandur ORR</option>
-                    <option value="Koramangala">Koramangala</option>
-                    <option value="HSR">HSR Layout</option>
-                    <option value="Electronic City">Electronic City</option>
-                </select>
-            </div>
-
-            <div class="filter-group">
-                <label>Date Range:</label>
-                <select id="dateFilter" class="glass-select">
-                    <option value="30D">Last 30 Days (Aug 2026)</option>
-                    <option value="PEAK">Morning Peak Only (08:00-11:30)</option>
-                </select>
-            </div>
+            <div class="snapshot-pill">Static snapshot · 183,812 ride searches</div>
         </div>
     </header>
 
     <!-- NAVIGATION TABS -->
-    <nav class="nav-tabs">
+    <nav class="nav-tabs" aria-label="Dashboard pages">
         <button class="tab-btn active" data-page="page1">
-            <span class="tab-icon">📊</span> Page 1: Executive Liquidity & Fulfillment
+            <span class="tab-index">01</span> Liquidity &amp; Fulfilment
         </button>
         <button class="tab-btn" data-page="page2">
-            <span class="tab-icon">🔻</span> Page 2: Hyperlocal Funnel Diagnostic
+            <span class="tab-index">02</span> Funnel &amp; Drop-off
         </button>
         <button class="tab-btn" data-page="page3">
-            <span class="tab-icon">🚘</span> Page 3: Unit Economics & Driver Retention
+            <span class="tab-index">03</span> Unit Economics &amp; Retention
         </button>
     </nav>
 
@@ -92,7 +70,6 @@
                 <div class="kpi-card border-rose">
                     <div class="kpi-header">
                         <span>GROSS REVENUE LEAKAGE (₹)</span>
-                        <span class="badge danger">LEAKAGE</span>
                     </div>
                     <div class="kpi-value" id="kpiLeakage">₹35.69M</div>
                     <div class="kpi-subtext">30-Day Total Lost Booking Value</div>
@@ -101,7 +78,6 @@
                 <div class="kpi-card border-cyan">
                     <div class="kpi-header">
                         <span>HOURLY DRIVER PRODUCTIVITY</span>
-                        <span class="badge info">STABLE</span>
                     </div>
                     <div class="kpi-value" id="kpiProductivity">₹26.90</div>
                     <div class="kpi-subtext">Net Earnings / Online Hour</div>
@@ -110,7 +86,6 @@
                 <div class="kpi-card border-emerald">
                     <div class="kpi-header">
                         <span>ACTIVE DRIVER FLEET</span>
-                        <span class="badge success">ACTIVE</span>
                     </div>
                     <div class="kpi-value" id="kpiActiveDrivers">2,206</div>
                     <div class="kpi-subtext">294 churned of 2,500 drivers</div>
@@ -249,12 +224,12 @@
                 <!-- BUSINESS MODEL UNIT ECONOMICS COMPARISON -->
                 <div class="glass-card">
                     <div class="card-header">
-                        <h3>Business Model Economics: Rapido vs Namma Yatri</h3>
+                        <h3>Business Model Economics: Commission vs Subscription</h3>
                         <span class="header-info">Per active driver-day averages from logs: 18% commission vs ₹30 daily subscription</span>
                     </div>
                     <div class="model-comparison-grid">
                         <div class="model-card rapido-card">
-                            <div class="model-badge">Rapido Model</div>
+                            <div class="model-badge">Commission model</div>
                             <h4>18% Take-Rate Commission</h4>
                             <div class="metric-row"><span>Gross Earnings:</span> <strong>₹420.29</strong></div>
                             <div class="metric-row negative"><span>Platform Fee (18%):</span> <strong>- ₹75.65</strong></div>
@@ -265,7 +240,7 @@
                         </div>
 
                         <div class="model-card yatri-card">
-                            <div class="model-badge success">Namma Yatri Model</div>
+                            <div class="model-badge success">Subscription model</div>
                             <h4>Flat ₹30 Daily SaaS Subscription</h4>
                             <div class="metric-row"><span>Gross Earnings:</span> <strong>₹420.29</strong></div>
                             <div class="metric-row negative"><span>SaaS Daily Fee:</span> <strong>- ₹30.00</strong></div>
@@ -311,8 +286,8 @@
 
     <!-- FOOTER -->
     <footer class="app-footer">
-        <div>PowerBI Executive Suite • Urban Mobility Liquidity Diagnostic Engine • Bengaluru, India</div>
-        <div>Built with HTML5, Vanilla CSS, JavaScript & Chart.js</div>
+        <div>Synthetic dataset · Bengaluru tech corridors · August 2026</div>
+        <div>HTML, CSS, JavaScript and Chart.js</div>
     </footer>
 
     <script src="app.js"></script>
